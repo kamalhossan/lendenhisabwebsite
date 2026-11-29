@@ -88,7 +88,7 @@ export default function PlanPicker({ children }) {
             </div>
 
             <div className={`card plan${tier === 'plus' ? ' pro' : ''}`}>
-              <h3>পেইড প্লাস <span className="tag">কর্মচারীসহ</span></h3>
+              <h3>পেইড প্লাস <span className="tag">বড় ব্যবসার জন্য</span></h3>
               <div className="big-price">৳{dur.plus.price} <small>{dur.label}</small></div>
               <div className="per">
                 মাসে ৳{dur.plus.perMonth} {dur.plus.save && <span className="save">{dur.plus.save}</span>}
