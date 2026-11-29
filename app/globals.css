@@ -118,10 +118,12 @@ section.tight { padding-top: 24px; }
 .big-price small { font-size: 15px; color: var(--muted); font-weight: 600; }
 .plan .per { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
 .save { display: inline-block; background: var(--tint); color: var(--green); font-weight: 700; font-size: 12px; border-radius: 8px; padding: 1px 8px; margin-left: 6px; }
-.plan:not(.pro) .big-price { margin-bottom: 30px; }
+/* ফ্রি কার্ডে (যার নিচে "মাসে …" লাইন নেই) ফাঁক রেখে তালিকা সমান রাখা */
+.plan:not(:has(.per)) .big-price { margin-bottom: 30px; }
 .note { text-align: center; color: var(--muted); font-size: 15px; margin: 18px 0 0; }
 .compare { max-width: 760px; margin: 0 auto; padding: 6px 18px; }
-.crow { display: grid; grid-template-columns: 1.6fr 1fr 1fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.plans.three { grid-template-columns: repeat(3, 1fr); max-width: 1080px; }
+.crow { display: grid; grid-template-columns: 1.6fr 1fr 1fr 1fr; gap: 8px; padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
 .crow:last-child { border-bottom: 0; }
 .crow span:not(:first-child) { text-align: center; }
 .crow.head { font-weight: 700; color: var(--muted); font-size: 14px; }
@@ -177,6 +179,7 @@ footer nav a { color: var(--muted); font-weight: 600; }
   .hero .wrap { grid-template-columns: 1fr; }
   .hero h1 { font-size: 34px; }
   .grid, .steps { grid-template-columns: 1fr 1fr; }
+  .plans.three { grid-template-columns: 1fr; max-width: 520px; }
   .nav-links a:not(.btn) { display: none; }
 }
 @media (max-width: 560px) {
@@ -184,9 +187,9 @@ footer nav a { color: var(--muted); font-weight: 600; }
   .hero { padding: 36px 0 24px; }
   .hero h1 { font-size: 30px; }
   .hero p.lead { font-size: 17px; }
-  .grid, .steps, .plans, .form { grid-template-columns: 1fr; }
+  .grid, .steps, .plans, .plans.three, .form { grid-template-columns: 1fr; }
   .plans-hero h1 { font-size: 28px; }
-  .crow { font-size: 14px; grid-template-columns: 1.4fr 1fr 1fr; }
+  .crow { font-size: 13px; grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 6px; }
   section { padding: 44px 0; }
   .sec-head h2 { font-size: 26px; }
   .download { padding: 28px 22px; }

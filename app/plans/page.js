@@ -9,7 +9,7 @@ import { COMPARE_ROWS, PLAN_FAQ } from "./plans-data";
 export const metadata = {
   title: "প্ল্যান ও দাম",
   description:
-    "লেনদেন হিসাবের ফ্রি ও পেইড প্ল্যান। পেইড প্ল্যান মাসে ৳৫৯ থেকে — যত খুশি ক্রেতা, একাধিক দোকান, কর্মচারী, অটো ব্যাকআপ। বিকাশে পেমেন্ট করে WhatsApp-এ জানান।",
+    "লেনদেন হিসাবের ফ্রি, পেইড ও পেইড প্লাস প্ল্যান। পেইড মাসে ৳৫৯ থেকে — যত খুশি ক্রেতা, অটো ব্যাকআপ; পেইড প্লাসে ২টি দোকান ও ২ জন কর্মচারী। বিকাশে পেমেন্ট করে WhatsApp-এ জানান।",
   openGraph: {
     title: "প্ল্যান ও দাম — লেনদেন হিসাব",
     description: "পেইড প্ল্যান মাসে ৳৫৯ থেকে। ১ মাস ফ্রি ট্রায়াল।",
@@ -38,19 +38,21 @@ export default function PlansPage() {
         <section className="alt">
           <div className="wrap">
             <div className="sec-head">
-              <h2>ফ্রি আর পেইডে পার্থক্য</h2>
+              <h2>তিন প্ল্যানের পার্থক্য</h2>
             </div>
             <div className="compare card">
               <div className="crow head">
                 <span>সুবিধা</span>
                 <span>ফ্রি</span>
                 <span>পেইড</span>
+                <span>পেইড প্লাস</span>
               </div>
-              {COMPARE_ROWS.map(([name, free, paid]) => (
+              {COMPARE_ROWS.map(([name, free, paid, plus]) => (
                 <div className="crow" key={name}>
                   <span>{name}</span>
                   <span className={free === "—" ? "n" : undefined}>{free}</span>
-                  <span className="y">{paid}</span>
+                  <span className={paid === "—" ? "n" : "y"}>{paid}</span>
+                  <span className="y">{plus}</span>
                 </div>
               ))}
             </div>

@@ -2,36 +2,42 @@
 
 /**
  * প্ল্যান পাতার চলমান অংশ (ব্রাউজারে চলে):
- * মেয়াদ বাছাই → দাম বদল, বিকাশ নম্বর কপি, দোকান কোড/TrxID দিয়ে WhatsApp মেসেজ তৈরি।
+ * মেয়াদ বাছাই → দাম বদল, পেইড/পেইড প্লাস বাছাই, বিকাশ নম্বর কপি, দোকান কোড/TrxID দিয়ে WhatsApp মেসেজ তৈরি।
  */
 import { useMemo, useState } from 'react';
 import {
   DURATIONS, DEFAULT_MONTHS, BKASH_NUMBER, WHATSAPP_NUMBER, SUPPORT_EMAIL,
-  FREE_FEATURES, PAID_FEATURES,
+  FREE_FEATURES, PAID_FEATURES, PLUS_FEATURES,
 } from './plans-data';
 
 /** children = মাঝখানে দেখানোর অংশ (তুলনা টেবিল), সার্ভারেই তৈরি হয় */
 export default function PlanPicker({ children }) {
   const [months, setMonths] = useState(DEFAULT_MONTHS);
+  // কোন প্ল্যান কিনবেন: 'pro' = পেইড, 'plus' = পেইড প্লাস (কার্ডের বোতামে বদলায়)
+  const [tier, setTier] = useState('pro');
   const [shopCode, setShopCode] = useState('');
   const [trxId, setTrxId] = useState('');
   const [fromNumber, setFromNumber] = useState('');
   const [copied, setCopied] = useState(false);
 
-  const plan = DURATIONS.find((d) => d.months === months);
+  const dur = DURATIONS.find((d) => d.months === months);
+  const tierName = tier === 'plus' ? 'পেইড প্লাস' : 'পেইড';
+  // বাছা প্ল্যান ও মেয়াদের দাম (কেনার ধাপ ও মেসেজে)
+  const plan = { label: dur.label, price: tier === 'plus' ? dur.plus.price : dur.price };
 
   // WhatsApp/ইমেইলে যে মেসেজ যাবে
   const message = useMemo(
     () =>
       [
         'আসসালামু আলাইকুম, আমি লেনদেন হিসাবের পেইড প্ল্যান নিতে চাই।',
+        `প্ল্যান: ${tierName}`,
         `মেয়াদ: ${plan.label}`,
         `টাকা: ৳${plan.price}`,
         `দোকান কোড: ${shopCode.trim() || '—'}`,
         `বিকাশ TrxID: ${trxId.trim() || '—'}`,
         `যে নম্বর থেকে পাঠিয়েছি: ${fromNumber.trim() || '—'}`,
       ].join('\n'),
-    [plan, shopCode, trxId, fromNumber],
+    [plan.label, plan.price, tierName, shopCode, trxId, fromNumber],
   );
   const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   const mailLink = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('পেইড প্ল্যান — পেমেন্ট')}&body=${encodeURIComponent(message)}`;
@@ -63,7 +69,7 @@ export default function PlanPicker({ children }) {
             ))}
           </div>
 
-          <div className="plans">
+          <div className="plans three">
             <div className="card plan">
               <h3>ফ্রি</h3>
               <div className="big-price">৳০ <small>সবসময়</small></div>
@@ -71,14 +77,24 @@ export default function PlanPicker({ children }) {
               <a className="btn soft" href="/#download">ফ্রি শুরু করুন</a>
             </div>
 
-            <div className="card plan pro">
+            <div className={`card plan${tier === 'pro' ? ' pro' : ''}`}>
               <h3>পেইড <span className="tag">সবচেয়ে জনপ্রিয়</span></h3>
-              <div className="big-price">৳{plan.price} <small>{plan.label}</small></div>
+              <div className="big-price">৳{dur.price} <small>{dur.label}</small></div>
               <div className="per">
-                মাসে ৳{plan.perMonth} {plan.save && <span className="save">{plan.save}</span>}
+                মাসে ৳{dur.perMonth} {dur.save && <span className="save">{dur.save}</span>}
               </div>
               <ul>{PAID_FEATURES.map((f) => <li key={f}>{f}</li>)}</ul>
-              <a className="btn" href="#pay">এই প্ল্যান নিন</a>
+              <a className="btn" href="#pay" onClick={() => setTier('pro')}>এই প্ল্যান নিন</a>
+            </div>
+
+            <div className={`card plan${tier === 'plus' ? ' pro' : ''}`}>
+              <h3>পেইড প্লাস <span className="tag">কর্মচারীসহ</span></h3>
+              <div className="big-price">৳{dur.plus.price} <small>{dur.label}</small></div>
+              <div className="per">
+                মাসে ৳{dur.plus.perMonth} {dur.plus.save && <span className="save">{dur.plus.save}</span>}
+              </div>
+              <ul>{PLUS_FEATURES.map((f) => <li key={f}>{f}</li>)}</ul>
+              <a className="btn" href="#pay" onClick={() => setTier('plus')}>এই প্ল্যান নিন</a>
             </div>
           </div>
           <p className="note">প্রথমে অ্যাপ থেকে ১ মাসের ফ্রি ট্রায়াল নিয়ে দেখুন। ভালো লাগলে তারপর কিনুন।</p>
@@ -91,6 +107,7 @@ export default function PlanPicker({ children }) {
       {/* ৪. কেনার তিন ধাপ */}
       <PaySteps
         plan={plan}
+        tierName={tierName}
         copied={copied}
         onCopy={copyNumber}
         fields={{ shopCode, setShopCode, trxId, setTrxId, fromNumber, setFromNumber }}
@@ -102,7 +119,7 @@ export default function PlanPicker({ children }) {
 }
 
 /** বিকাশে কেনার ৩ ধাপ */
-function PaySteps({ plan, copied, onCopy, fields, waLink, mailLink }) {
+function PaySteps({ plan, tierName, copied, onCopy, fields, waLink, mailLink }) {
   return (
     <section id="pay">
       <div className="wrap">
@@ -116,7 +133,7 @@ function PaySteps({ plan, copied, onCopy, fields, waLink, mailLink }) {
             <span className="num">১</span>
             <div>
               <h3>বিকাশে টাকা পাঠান</h3>
-              <p>বিকাশ অ্যাপে <b>Send Money</b> করে নিচের নম্বরে <b>৳{plan.price}</b> পাঠান।</p>
+              <p>বিকাশ অ্যাপে <b>Send Money</b> করে নিচের নম্বরে <b>৳{plan.price}</b> পাঠান ({tierName}, {plan.label})।</p>
               <div className="bkash">
                 <span className="bk-label">বিকাশ (পার্সোনাল)</span>
                 <b>{BKASH_NUMBER}</b>
