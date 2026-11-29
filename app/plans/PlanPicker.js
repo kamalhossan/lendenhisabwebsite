@@ -7,7 +7,7 @@
 import { useMemo, useState } from 'react';
 import {
   DURATIONS, DEFAULT_MONTHS, BKASH_NUMBER, WHATSAPP_NUMBER, SUPPORT_EMAIL,
-  FREE_FEATURES, PAID_FEATURES, PLUS_FEATURES,
+  FREE_FEATURES, PAID_FEATURES, PLUS_FEATURES, CUSTOM_PLAN,
 } from './plans-data';
 
 /** children = মাঝখানে দেখানোর অংশ (তুলনা টেবিল), সার্ভারেই তৈরি হয় */
@@ -96,6 +96,21 @@ export default function PlanPicker({ children }) {
               <ul>{PLUS_FEATURES.map((f) => <li key={f}>{f}</li>)}</ul>
               <a className="btn" href="#pay" onClick={() => setTier('plus')}>এই প্ল্যান নিন</a>
             </div>
+          </div>
+          {/* কাস্টম প্ল্যান: দাম লেখা নেই, WhatsApp-এ কথা বলে ঠিক হয় */}
+          <div className="card plan custom">
+            <div>
+              <h3>{CUSTOM_PLAN.title}</h3>
+              <p className="muted">{CUSTOM_PLAN.text}</p>
+            </div>
+            <a
+              className="btn wa"
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(CUSTOM_PLAN.message)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              WhatsApp-এ কথা বলুন
+            </a>
           </div>
           <p className="note">প্রথমে অ্যাপ থেকে ১ মাসের ফ্রি ট্রায়াল নিয়ে দেখুন। ভালো লাগলে তারপর কিনুন।</p>
         </div>
