@@ -10,7 +10,7 @@ export default function Page() {
 <div className="wrap doc">
       
       <h1>গোপনীয়তা নীতি</h1>
-      <div className="muted">সর্বশেষ হালনাগাদ: ৮ নভেম্বর ২০২৬ · <a href="#english">English below</a></div>
+      <div className="muted">সর্বশেষ হালনাগাদ: ২৯ নভেম্বর ২০২৬ · <a href="#english">English below</a></div>
 
       <div className="card" style={{ marginTop: '16px' }}>
         <p>
@@ -90,7 +90,7 @@ export default function Page() {
 
         <h2>মোছা ও নিয়ন্ত্রণ</h2>
         <ul>
-          <li>অ্যাপের ভেতরে দোকান আর্কাইভ বা চিরতরে মুছে ফেলা যায়; মুছলে সার্ভার থেকেও মোছে।</li>
+          <li>অ্যাপের ভেতরে দোকান আর্কাইভ বা চিরতরে মুছে ফেলা যায়। মোছা দোকান, ক্রেতা ও ছবি/ফাইল ৩০ দিন সার্ভারে থাকে, তারপর নিজে থেকে চিরতরে মুছে যায়। পেইড প্ল্যানে এর মধ্যে ফেরত চাইলে অ্যাকাউন্টের ইমেইল থেকে আমাদের লিখুন; ফ্রি প্ল্যানে ফেরত দেওয়া হয় না।</li>
           <li>ক্রেতা বা সরবরাহকারীর তথ্য যেকোনো সময় বদলাতে পারেন।</li>
           <li>
             <b>পুরো অ্যাকাউন্ট ও সব তথ্য মুছতে:</b> অ্যাকাউন্টের ইমেইল থেকে
@@ -119,7 +119,7 @@ export default function Page() {
 
       <div className="card" style={{ marginTop: '24px' }} id="english" lang="en">
         <h1 style={{ fontFamily: 'system-ui,sans-serif' }}>Privacy Policy</h1>
-        <div className="muted">Last updated: 8 November 2026</div>
+        <div className="muted">Last updated: 29 November 2026</div>
         <p>
           Lenden Hisab is a credit ledger app for shopkeepers. This page explains what the app stores, where, why,
           and how you can delete it.
@@ -172,7 +172,7 @@ export default function Page() {
         </p>
         <h2>Deletion and control</h2>
         <p>
-          You can archive or permanently delete a shop in the app; deletion also removes it from the server.
+          You can archive or permanently delete a shop in the app. Deleted shops, customers and photos/files are kept on the server for 30 days and then removed permanently. On the paid plan you can email us from your account email within that time to get them back; recovery is not offered on the free plan.
           <b>To delete your whole account and all data:</b> email
           <a href="mailto:support@lendenhisab.com?subject=Lenden%20Hisab%20-%20account%20deletion%20request">support@lendenhisab.com</a>
           from your account email with "delete my account". Within 30 days your shops, customers, entries, photos,
