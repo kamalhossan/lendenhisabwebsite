@@ -10,8 +10,8 @@ import { CopyButton, EntryList } from './LedgerClient';
  */
 export const dynamic = 'force-dynamic';
 
-const PLAY_URL =
-  'https://play.google.com/store/apps/details?id=com.kamalhossan.lendenhisab&referrer=utm_source%3Dledger%26utm_medium%3Dlink';
+// ডাউনলোডের বোতাম → /app (Google Play-তে পাঠায়; ৪ ডিসেম্বর ২০২৬, মালিকের সিদ্ধান্ত)
+const APP_URL = '/app';
 
 export async function generateMetadata({ params }) {
   const { token } = await params;
@@ -120,19 +120,22 @@ function LedgerMessage({ title, body }) {
       </span>
       <h1>{title}</h1>
       <p className="muted">{body}</p>
-      <AppCard short />
+      <AppCard />
     </div>
   );
 }
 
-/** নিচের সবুজ কার্ড — অ্যাপের প্রচার (মেসেজে অ্যাপের আলাদা লিংক যায় না, তাই এখানেই) */
-function AppCard({ short = false }) {
+/**
+ * নিচের সবুজ কার্ড — অ্যাপের প্রচার (মেসেজে অ্যাপের আলাদা লিংক যায় না, তাই এখানেই)।
+ * বোতাম "আপনিও দোকান চালান? ফ্রি ডাউনলোড" → lendenhisab.com/app (৪ ডিসেম্বর ২০২৬, মালিকের সিদ্ধান্ত)।
+ */
+function AppCard() {
   return (
     <div className="lg-app">
-      <b>{short ? 'আপনার দোকানের হিসাবও রাখুন' : 'এই হিসাব রাখা হয়েছে "লেনদেন হিসাব" অ্যাপে'}</b>
-      {short ? null : <span>আপনার দোকান থাকলে আপনিও বাকির হিসাব রাখুন — ফ্রি, ইন্টারনেট ছাড়াও চলে।</span>}
-      <a className="lg-play" href={PLAY_URL} target="_blank" rel="noopener">
-        Google Play থেকে নিন
+      <b>এই হিসাব রাখা হয়েছে "লেনদেন হিসাব" অ্যাপে</b>
+      <span>দোকানের বাকির খাতা — ইন্টারনেট ছাড়াও চলে।</span>
+      <a className="lg-play" href={APP_URL}>
+        আপনিও দোকান চালান? ফ্রি ডাউনলোড
       </a>
     </div>
   );
