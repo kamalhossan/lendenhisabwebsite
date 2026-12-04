@@ -1,6 +1,10 @@
 import Link from 'next/link';
 
-/** সব পাতার উপরের মেনু। হোম পাতার অংশগুলোতে যেতে "/#..." লিংক। */
+// হেডারের "ডাউনলোড" → সরাসরি Google Play (utm_source=website-header, কোথা থেকে ইনস্টল এল বোঝার জন্য)
+const PLAY_URL =
+  'https://play.google.com/store/apps/details?id=com.kamalhossan.lendenhisab&referrer=utm_source%3Dwebsite%26utm_medium%3Dheader';
+
+/** সব পাতার উপরের মেনু। হোম পাতার অংশগুলোতে যেতে "/#..." লিংক; "ডাউনলোড" সরাসরি Google Play। */
 export default function Header() {
   return (
     <header className="nav">
@@ -14,7 +18,8 @@ export default function Header() {
           <Link href="/#how">কীভাবে চলে</Link>
           <Link href="/plans/">দাম</Link>
           <Link href="/#faq">প্রশ্ন</Link>
-          <Link className="btn sm" href="/#download">ডাউনলোড</Link>
+          {/* সরাসরি Google Play (৫ ডিসেম্বর ২০২৬, মালিকের নির্দেশ) — আগে হোমের #download অংশে যেত */}
+          <a className="btn sm" href={PLAY_URL} target="_blank" rel="noopener">ডাউনলোড</a>
         </nav>
       </div>
     </header>
