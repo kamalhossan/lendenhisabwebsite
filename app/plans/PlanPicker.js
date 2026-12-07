@@ -2,11 +2,12 @@
 
 /**
  * প্ল্যান পাতার চলমান অংশ (ব্রাউজারে চলে):
- * মেয়াদ বাছাই → দাম বদল, পেইড/পেইড প্লাস বাছাই, বিকাশ নম্বর কপি, দোকান কোড/TrxID দিয়ে WhatsApp মেসেজ তৈরি।
+ * মেয়াদ বাছাই → দাম বদল, পেইড/পেইড প্লাস বাছাই, বাংলা QR, দোকান কোড/TrxID দিয়ে WhatsApp মেসেজ তৈরি।
  */
 import { useMemo, useState } from 'react';
+import PayQr from './PayQr';
 import {
-  DURATIONS, DEFAULT_MONTHS, BKASH_NUMBER, WHATSAPP_NUMBER, SUPPORT_EMAIL,
+  DURATIONS, DEFAULT_MONTHS, WHATSAPP_NUMBER, SUPPORT_EMAIL,
   FREE_FEATURES, PAID_FEATURES, PLUS_FEATURES, CUSTOM_PLAN,
 } from './plans-data';
 
@@ -18,7 +19,6 @@ export default function PlanPicker({ children }) {
   const [shopCode, setShopCode] = useState('');
   const [trxId, setTrxId] = useState('');
   const [fromNumber, setFromNumber] = useState('');
-  const [copied, setCopied] = useState(false);
 
   const dur = DURATIONS.find((d) => d.months === months);
   const tierName = tier === 'plus' ? 'পেইড প্লাস' : 'পেইড';
@@ -34,7 +34,7 @@ export default function PlanPicker({ children }) {
         `মেয়াদ: ${plan.label}`,
         `টাকা: ৳${plan.price}`,
         `দোকান কোড: ${shopCode.trim() || '—'}`,
-        `বিকাশ TrxID: ${trxId.trim() || '—'}`,
+        `TrxID: ${trxId.trim() || '—'}`,
         `যে নম্বর থেকে পাঠিয়েছি: ${fromNumber.trim() || '—'}`,
       ].join('\n'),
     [plan.label, plan.price, tierName, shopCode, trxId, fromNumber],
@@ -42,13 +42,6 @@ export default function PlanPicker({ children }) {
   const waLink = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
   const mailLink = `mailto:${SUPPORT_EMAIL}?subject=${encodeURIComponent('পেইড প্ল্যান — পেমেন্ট')}&body=${encodeURIComponent(message)}`;
 
-  function copyNumber() {
-    if (!navigator.clipboard) return;
-    navigator.clipboard.writeText(BKASH_NUMBER).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
-  }
 
   return (
     <>
@@ -123,8 +116,6 @@ export default function PlanPicker({ children }) {
       <PaySteps
         plan={plan}
         tierName={tierName}
-        copied={copied}
-        onCopy={copyNumber}
         fields={{ shopCode, setShopCode, trxId, setTrxId, fromNumber, setFromNumber }}
         waLink={waLink}
         mailLink={mailLink}
@@ -133,29 +124,23 @@ export default function PlanPicker({ children }) {
   );
 }
 
-/** বিকাশে কেনার ৩ ধাপ */
-function PaySteps({ plan, tierName, copied, onCopy, fields, waLink, mailLink }) {
+/** বাংলা QR-এ কেনার ৩ ধাপ */
+function PaySteps({ plan, tierName, fields, waLink, mailLink }) {
   return (
     <section id="pay">
       <div className="wrap">
         <div className="sec-head">
           <h2>কীভাবে কিনবেন</h2>
-          <p>বিকাশে টাকা পাঠিয়ে WhatsApp-এ জানান। ২৪ ঘণ্টার মধ্যে প্ল্যান চালু হবে।</p>
+          <p>QR স্ক্যান করে টাকা দিয়ে WhatsApp-এ জানান। ২৪ ঘণ্টার মধ্যে প্ল্যান চালু হবে।</p>
         </div>
 
         <div className="paybox">
           <div className="card pstep">
             <span className="num">১</span>
             <div>
-              <h3>বিকাশে টাকা পাঠান</h3>
-              <p>বিকাশ অ্যাপে <b>Send Money</b> করে নিচের নম্বরে <b>৳{plan.price}</b> পাঠান ({tierName}, {plan.label})।</p>
-              <div className="bkash">
-                <span className="bk-label">বিকাশ (পার্সোনাল)</span>
-                <b>{BKASH_NUMBER}</b>
-                <button type="button" className="btn sm soft" onClick={onCopy}>
-                  {copied ? 'কপি হয়েছে ✓' : 'কপি'}
-                </button>
-              </div>
+              <h3>QR স্ক্যান করে টাকা দিন</h3>
+              <p>{tierName}, {plan.label} — <b>৳{plan.price}</b></p>
+              <PayQr price={plan.price} />
             </div>
           </div>
 
@@ -163,17 +148,17 @@ function PaySteps({ plan, tierName, copied, onCopy, fields, waLink, mailLink }) 
             <span className="num">২</span>
             <div>
               <h3>তথ্য লিখুন</h3>
-              <p>অ্যাপের সেটিংসে আপনার দোকান কোড আছে। বিকাশের মেসেজ থেকে TrxID নিন।</p>
+              <p>অ্যাপের সেটিংসে আপনার দোকান কোড আছে। টাকা দেওয়ার পরের মেসেজ বা রসিদ থেকে TrxID নিন।</p>
               <div className="form">
                 <label>দোকান কোড
                   <input type="text" autoComplete="off" placeholder="যেমন: RS1234"
                     value={fields.shopCode} onChange={(e) => fields.setShopCode(e.target.value)} />
                 </label>
-                <label>বিকাশ TrxID
+                <label>TrxID
                   <input type="text" autoComplete="off" placeholder="যেমন: BHK7X2M9QP"
                     value={fields.trxId} onChange={(e) => fields.setTrxId(e.target.value)} />
                 </label>
-                <label>যে নম্বর থেকে পাঠালেন
+                <label>আপনার মোবাইল নম্বর
                   <input type="tel" inputMode="numeric" placeholder="01XXXXXXXXX"
                     value={fields.fromNumber} onChange={(e) => fields.setFromNumber(e.target.value)} />
                 </label>

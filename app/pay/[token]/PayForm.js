@@ -1,17 +1,17 @@
 'use client';
 
 /**
- * পেমেন্ট পাতার চলমান অংশ: প্ল্যান (পেইড/পেইড প্লাস) + মেয়াদ বাছাই → দাম, বিকাশ নম্বর কপি,
+ * পেমেন্ট পাতার চলমান অংশ: প্ল্যান (পেইড/পেইড প্লাস) + মেয়াদ বাছাই → দাম, বাংলা QR,
  * TrxID ও নিজের নম্বর দিয়ে জমা। জমা হলে "প্ল্যান চালু হয়েছে — যাচাই হচ্ছে"।
  */
 import { useActionState, useState } from 'react';
 import { DURATIONS, DEFAULT_MONTHS } from '../../plans/plans-data';
 import { submitPayment } from './actions';
+import PayQr from '../../plans/PayQr';
 
-export default function PayForm({ token, bkash }) {
+export default function PayForm({ token }) {
   const [plan, setPlan] = useState('pro');
   const [months, setMonths] = useState(DEFAULT_MONTHS);
-  const [copied, setCopied] = useState(false);
   // নিয়ন্ত্রিত ঘর: React-এর form action জমার পরে ফর্ম খালি করে দেয় — ভুল হলে লেখা যেন না হারায়
   const [trx, setTrx] = useState('');
   const [from, setFrom] = useState('');
@@ -47,12 +47,6 @@ export default function PayForm({ token, bkash }) {
     );
   }
 
-  function copy() {
-    navigator.clipboard?.writeText(bkash).then(() => {
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    });
-  }
 
   return (
     <form action={action} className="pay-form">
@@ -86,18 +80,12 @@ export default function PayForm({ token, bkash }) {
       </div>
 
       <div className="lg-card">
-        <span className="pay-step">২</span> <b>বিকাশে Send Money করুন</b>
-        <div className="bkash">
-          <span className="bk-label">বিকাশ (পার্সোনাল) — ৳{price} পাঠান</span>
-          <b>{bkash}</b>
-          <button type="button" className="btn sm soft" onClick={copy}>
-            {copied ? 'কপি হয়েছে ✓' : 'কপি'}
-          </button>
-        </div>
+        <span className="pay-step">২</span> <b>QR স্ক্যান করে ৳{price} দিন</b>
+        <PayQr price={price} />
       </div>
 
       <div className="lg-card">
-        <span className="pay-step">৩</span> <b>বিকাশের মেসেজ থেকে লিখুন</b>
+        <span className="pay-step">৩</span> <b>টাকা দেওয়ার মেসেজ/রসিদ থেকে লিখুন</b>
         <div className="form pay-fields">
           <label>
             TrxID
@@ -105,7 +93,7 @@ export default function PayForm({ token, bkash }) {
               value={trx} onChange={(e) => setTrx(e.target.value.toUpperCase())} />
           </label>
           <label>
-            যে বিকাশ নম্বর থেকে পাঠালেন
+            আপনার মোবাইল নম্বর
             <input name="from" type="tel" inputMode="numeric" placeholder="01XXXXXXXXX" required
               value={from} onChange={(e) => setFrom(e.target.value)} />
           </label>

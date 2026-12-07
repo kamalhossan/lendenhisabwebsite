@@ -1,11 +1,10 @@
 import { loadPayInfo } from './payApi';
 import PayForm from './PayForm';
-import { BKASH_NUMBER } from '../../plans/plans-data';
 
 /**
  * প্ল্যানের টাকা দেওয়ার পাতা — lendenhisab.com/pay/<কোড> (৭ ডিসেম্বর ২০২৬)।
  * অ্যাডমিন প্যানেল থেকে মালিকের নামে লিংক বানিয়ে WhatsApp-এ পাঠানো হয় — অ্যাকাউন্ট লিংকেই বসানো, তাই
- * দোকানের কোড টাইপ করতে হয় না (মালিকের সিদ্ধান্ত)। প্ল্যান ও মেয়াদ বাছুন → বিকাশে পাঠান → TrxID দিন →
+ * দোকানের কোড টাইপ করতে হয় না (মালিকের সিদ্ধান্ত)। প্ল্যান ও মেয়াদ বাছুন → বাংলা QR-এ টাকা দিন → TrxID দিন →
  * সাথে সাথে ৩ দিনের প্ল্যান চালু, যাচাই শেষে পুরো মেয়াদ (SQL: patch-pay-requests.sql)।
  * অ্যাপ থেকে এই পাতায় কোনো লিংক নেই (Google Play-এর পেমেন্ট নীতি)।
  */
@@ -59,7 +58,7 @@ export default async function PayPage({ params }) {
           <div className="pay-pending">আগের পেমেন্ট যাচাই হচ্ছে ({info.pending}টা)। নতুন করে টাকা পাঠানোর দরকার নেই।</div>
         ) : null}
       </div>
-      <PayForm token={token} bkash={BKASH_NUMBER} />
+      <PayForm token={token} />
     </div>
   );
 }

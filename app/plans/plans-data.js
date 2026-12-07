@@ -46,9 +46,13 @@ export const DURATIONS = [
 ];
 export const DEFAULT_MONTHS = 6; // পাতা খুললে আগে থেকে বাছাই করা মেয়াদ
 
-// বিকাশ নম্বর (পার্সোনাল, ৭ ডিসেম্বর ২০২৬ মালিক দিয়েছেন) — /plans আর /pay/<কোড> দুই পাতায়।
-// Bank Asia-র Bangla QR এলে এখানে QR ছবির ব্যবস্থা হবে।
-export const BKASH_NUMBER = "01625135861";
+// টাকা নেওয়া: ব্যাংক এশিয়ার বাংলা QR (৭ ডিসেম্বর ২০২৬ থেকে, মালিকের নির্দেশ — আগের পার্সোনাল বিকাশ নম্বর বাদ)।
+// /plans আর /pay/<কোড> দুই পাতায় (PayQr.js)। ছবি public/assets/-এ; QR বদলালে দুটো ছবিই বদলাতে হবে।
+export const PAY_QR = {
+  image: "/assets/bangla-qr.webp",
+  download: "/assets/bangla-qr.png",
+  merchant: "KAMAL HOSSEN",
+};
 
 // পেমেন্টের পর ইউজার এই WhatsApp নম্বরে জানান (দেশের কোডসহ, + ছাড়া)
 export const WHATSAPP_NUMBER = "8801537544645";
