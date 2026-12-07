@@ -74,9 +74,27 @@ export function EntryList({ entries }) {
   );
 }
 
+/** কয়েক লাইনের বিবরণ এক লাইনে (" · " দিয়ে) — অ্যাপের noteTitle-এর মতো */
+function oneLine(note) {
+  return (note || '')
+    .split(/\r?\n/)
+    .map((x) => x.trim())
+    .filter(Boolean)
+    .join(' · ');
+}
+
+/**
+ * এক লেনদেন (৭ ডিসেম্বর ২০২৬, ক্যানভাস v4 বোর্ড ৭৭): বিবরণ থাকলে সেটাই শিরোনাম (এক লাইনে),
+ * ধরন নিচের লাইনে রঙে। লম্বা বা কয়েক লাইনের বিবরণে ডানে "›" — চাপলে পুরো বিবরণ নিচে খোলে।
+ * ছবি/ফাইলের বোতাম আগের মতো সবসময় দেখায় (মালিকের নির্দেশ)।
+ */
 function EntryRow({ e, onPhoto }) {
   const bill = e.kind === 'bill';
   const balance = Number(e.balance) || 0;
+  const kind = bill ? 'বাকিতে নিলেন' : 'জমা দিলেন';
+  const title = oneLine(e.note);
+  const long = !!title && (/\n/.test(e.note.trim()) || title.length > 30);
+  const [open, setOpen] = useState(false);
   return (
     <div className="lg-row">
       <span className={`lg-kind ${bill ? 'due' : 'paid'}`} aria-hidden="true">
@@ -85,9 +103,19 @@ function EntryRow({ e, onPhoto }) {
         </svg>
       </span>
       <div className="lg-grow">
-        <b className="lg-row-title">{bill ? 'বাকিতে নিলেন' : 'জমা দিলেন'}</b>
-        <div className="muted lg-when">{entryWhen(e.date, e.at)}</div>
-        {e.note ? <div className="lg-note">{e.note}</div> : null}
+        {long ? (
+          <button type="button" className="lg-row-title lg-more" aria-expanded={open} onClick={() => setOpen(!open)}>
+            <span>{title}</span>
+            <i aria-hidden="true">{open ? '⌃' : '›'}</i>
+          </button>
+        ) : (
+          <b className="lg-row-title">{title || kind}</b>
+        )}
+        <div className="muted lg-when">
+          {title ? <b className={bill ? 'due' : 'paid'}>{kind} · </b> : null}
+          {entryWhen(e.date, e.at)}
+        </div>
+        {long && open ? <div className="lg-note">{e.note.trim()}</div> : null}
         {e.files?.length ? (
           <div className="lg-files">
             {e.files.map((f) =>
