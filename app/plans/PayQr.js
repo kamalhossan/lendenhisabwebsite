@@ -3,13 +3,15 @@
  * /plans আর /pay/<কোড> দুই পাতায় একই কার্ড। বিকাশ, নগদ বা ব্যাংকের অ্যাপের "স্ক্যান" দিয়ে টাকা দেওয়া যায়।
  * দোকানদার সাধারণত এই ফোনেই পাতা খোলেন, তাই "QR সেভ করুন" — সেভ করা ছবি অ্যাপের স্ক্যানে গ্যালারি থেকে বাছা যায়।
  * দেখানো ছবি webp (হালকা), সেভের ছবি png (সব অ্যাপের গ্যালারি-স্ক্যান খোলে)।
+ * কার্ড নিজেদের বানানো (মালিকের নির্দেশ, ৭ ডিসেম্বর ২০২৬): শিরোনাম + QR + মার্চেন্টের নাম KAMAL HOSSEN (ব্যাংকে নিবন্ধিত বানান,
+ * পেমেন্ট অ্যাপেও এটাই দেখায়) + লেনদেনের লোগো; ব্যাংকের নাম/ID/ঠিকানা/zen লোগো নেই।
  */
 import { PAY_QR } from './plans-data';
 
 export default function PayQr({ price }) {
   return (
     <div className="payqr">
-      <img src={PAY_QR.image} alt={`বাংলা QR — ${PAY_QR.merchant}`} width="280" height="392" loading="lazy" />
+      <img src={PAY_QR.image} alt={`বাংলা QR — ${PAY_QR.merchant}`} width="280" height="363" loading="lazy" />
       <div className="payqr-side">
         <p>
           বিকাশ, নগদ বা ব্যাংকের অ্যাপে <b>স্ক্যান</b> করে <b>৳{price}</b> দিন।
@@ -20,9 +22,6 @@ export default function PayQr({ price }) {
         <a className="btn sm soft" href={PAY_QR.download} download="lendenhisab-bangla-qr.png">
           QR সেভ করুন
         </a>
-        <p className="small muted" style={{ margin: '8px 0 0' }}>
-          নাম দেখাবে: <b>{PAY_QR.merchant}</b>
-        </p>
       </div>
     </div>
   );
