@@ -46,9 +46,9 @@ export const DURATIONS = [
 ];
 export const DEFAULT_MONTHS = 6; // পাতা খুললে আগে থেকে বাছাই করা মেয়াদ
 
-// ⚠ বিকাশ নম্বর (পার্সোনাল) — এখনো দেওয়া হয়নি, তাই খালি জায়গা। নম্বর বসালেই পাতায় দেখাবে।
+// বিকাশ নম্বর (পার্সোনাল, ৭ ডিসেম্বর ২০২৬ মালিক দিয়েছেন) — /plans আর /pay/<কোড> দুই পাতায়।
 // Bank Asia-র Bangla QR এলে এখানে QR ছবির ব্যবস্থা হবে।
-export const BKASH_NUMBER = "01XXXXXXXXX";
+export const BKASH_NUMBER = "01625135861";
 
 // পেমেন্টের পর ইউজার এই WhatsApp নম্বরে জানান (দেশের কোডসহ, + ছাড়া)
 export const WHATSAPP_NUMBER = "8801537544645";
