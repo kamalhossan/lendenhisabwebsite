@@ -286,6 +286,6 @@ footer nav a { color: var(--muted); font-weight: 600; }
 /* বাংলা QR কার্ড (৭ ডিসেম্বর ২০২৬) — /plans ও /pay */
 .payqr { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; margin-top: 12px; }
 .payqr img { width: 100%; max-width: 240px; height: auto; border-radius: 14px; border: 1px solid var(--line); background: #fff; }
-.payqr-side { flex: 1; min-width: 200px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+.payqr-side { flex: 1; min-width: 200px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
 .payqr-side p { margin: 0 0 8px; max-width: 340px; }
-@media (max-width: 560px) { .payqr { flex-direction: column; align-items: center; text-align: center; } .payqr img { max-width: 260px; } }
+@media (max-width: 560px) { .payqr { flex-direction: column; align-items: center; text-align: center; } .payqr img { max-width: 260px; } .payqr-side { align-items: center; text-align: center; } }
