@@ -5,12 +5,12 @@
  * TrxID ও নিজের নম্বর দিয়ে জমা। জমা হলে "প্ল্যান চালু হয়েছে — যাচাই হচ্ছে"।
  */
 import { useActionState, useState } from 'react';
-import { DEFAULT_MONTHS } from '../../plans/plans-data';
+import { DEFAULT_MONTHS, DEFAULT_SITE, planSubLine } from '../../plans/plans-data';
 import { submitPayment } from './actions';
 import PayQr from '../../plans/PayQr';
 
-/** durations = সার্ভারের দাম ও ছাড় (ডেটাবেস থেকে, app/siteInfo.js) */
-export default function PayForm({ token, durations }) {
+/** durations = সার্ভারের দাম ও ছাড়, limits = প্ল্যানের সীমা (দুটোই ডেটাবেস থেকে, app/siteInfo.js) */
+export default function PayForm({ token, durations, limits = DEFAULT_SITE.limits }) {
   const [plan, setPlan] = useState('pro');
   const [months, setMonths] = useState(DEFAULT_MONTHS);
   // নিয়ন্ত্রিত ঘর: React-এর form action জমার পরে ফর্ম খালি করে দেয় — ভুল হলে লেখা যেন না হারায়
@@ -59,8 +59,8 @@ export default function PayForm({ token, durations }) {
         <span className="pay-step">১</span> <b>প্ল্যান ও মেয়াদ বাছুন</b>
         <div className="pay-plans" role="radiogroup" aria-label="প্ল্যান">
           {[
-            ['pro', 'পেইড', '১ দোকান · ১ কর্মচারী'],
-            ['plus', 'পেইড প্লাস', '২ দোকান · ২ কর্মচারী'],
+            ['pro', 'পেইড', planSubLine(limits.pro)],
+            ['plus', 'পেইড প্লাস', planSubLine(limits.plus)],
           ].map(([key, name, sub]) => (
             <button key={key} type="button" role="radio" aria-checked={plan === key} onClick={() => setPlan(key)}>
               <b>{name}</b>

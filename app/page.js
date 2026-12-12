@@ -188,11 +188,11 @@ export default async function Page() {
           <div className="from">মাসে মাত্র <b>৳{bn(site.prices.pro.monthly)}</b> থেকে</div>
           <ul>
             <li>যত খুশি ক্রেতা ও সরবরাহকারী</li>
-            <li>{bn(pro.staff ?? 1)} জন কর্মচারীর আলাদা লগইন</li>
+            {pro.staff === 0 ? null : <li>{pro.staff === null ? 'যত খুশি' : `${bn(pro.staff)} জন`} কর্মচারীর আলাদা লগইন</li>}
             <li>অটো ব্যাকআপ, গুগল ড্রাইভেও থাকে</li>
             <li>এন্ট্রিতে একাধিক ছবি ও ফাইল</li>
             <li>ফ্রি প্ল্যানের সব সুবিধা</li>
-            <li><b>পেইড প্লাসে</b> {bn(plus.shops ?? 2)}টি দোকান ও {bn(plus.staff ?? 2)} জন কর্মচারী (মাসে ৳{bn(site.prices.plus.monthly)} থেকে)</li>
+            <li><b>পেইড প্লাসে</b> {plus.shops === null ? 'যত খুশি' : `${bn(plus.shops)}টি`} দোকান ও {plus.staff === null ? 'যত খুশি' : `${bn(plus.staff)} জন`} কর্মচারী (মাসে ৳{bn(site.prices.plus.monthly)} থেকে)</li>
           </ul>
           <a className="btn" href="/plans/">প্ল্যান ও দাম দেখুন</a>
         </div>
