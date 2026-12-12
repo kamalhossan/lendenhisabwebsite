@@ -6,13 +6,13 @@
  */
 import { useMemo, useState } from 'react';
 import PayQr from './PayQr';
-import {
-  DURATIONS, DEFAULT_MONTHS, WHATSAPP_NUMBER, SUPPORT_EMAIL,
-  FREE_FEATURES, PAID_FEATURES, PLUS_FEATURES, CUSTOM_PLAN,
-} from './plans-data';
+import { bn, DEFAULT_MONTHS, WHATSAPP_NUMBER, SUPPORT_EMAIL } from './plans-data';
 
-/** children = মাঝখানে দেখানোর অংশ (তুলনা টেবিল), সার্ভারেই তৈরি হয় */
-export default function PlanPicker({ children }) {
+/**
+ * children = মাঝখানে দেখানোর অংশ (তুলনা টেবিল), সার্ভারেই তৈরি হয়।
+ * durations/features/custom/trialDays সার্ভার থেকে আসে (ডেটাবেসের দাম, ছাড় ও সীমা — app/siteInfo.js)।
+ */
+export default function PlanPicker({ children, durations, features, custom, trialDays }) {
   const [months, setMonths] = useState(DEFAULT_MONTHS);
   // কোন প্ল্যান কিনবেন: 'pro' = পেইড, 'plus' = পেইড প্লাস (কার্ডের বোতামে বদলায়)
   const [tier, setTier] = useState('pro');
@@ -20,7 +20,7 @@ export default function PlanPicker({ children }) {
   const [trxId, setTrxId] = useState('');
   const [fromNumber, setFromNumber] = useState('');
 
-  const dur = DURATIONS.find((d) => d.months === months);
+  const dur = durations.find((d) => d.months === months) ?? durations[0];
   const tierName = tier === 'plus' ? 'পেইড প্লাস' : 'পেইড';
   // বাছা প্ল্যান ও মেয়াদের দাম (কেনার ধাপ ও মেসেজে)
   const plan = { label: dur.label, price: tier === 'plus' ? dur.plus.price : dur.price };
@@ -49,7 +49,7 @@ export default function PlanPicker({ children }) {
       <section className="tight">
         <div className="wrap">
           <div className="dur" role="radiogroup" aria-label="মেয়াদ বাছাই করুন">
-            {DURATIONS.map((d) => (
+            {durations.map((d) => (
               <button
                 key={d.months}
                 type="button"
@@ -57,7 +57,7 @@ export default function PlanPicker({ children }) {
                 aria-checked={d.months === months}
                 onClick={() => setMonths(d.months)}
               >
-                {d.label} {d.off && <span className="off">{d.off}</span>}
+                {d.label} {(tier === 'plus' ? d.plus.off : d.off) && <span className="off">{tier === 'plus' ? d.plus.off : d.off}</span>}
               </button>
             ))}
           </div>
@@ -66,7 +66,7 @@ export default function PlanPicker({ children }) {
             <div className="card plan">
               <h3>ফ্রি</h3>
               <div className="big-price">৳০ <small>সবসময়</small></div>
-              <ul>{FREE_FEATURES.map((f) => <li key={f}>{f}</li>)}</ul>
+              <ul>{features.free.map((f) => <li key={f}>{f}</li>)}</ul>
               <a className="btn soft" href="/#download">ফ্রি শুরু করুন</a>
             </div>
 
@@ -76,7 +76,7 @@ export default function PlanPicker({ children }) {
               <div className="per">
                 মাসে ৳{dur.perMonth} {dur.save && <span className="save">{dur.save}</span>}
               </div>
-              <ul>{PAID_FEATURES.map((f) => <li key={f}>{f}</li>)}</ul>
+              <ul>{features.paid.map((f) => <li key={f}>{f}</li>)}</ul>
               <a className="btn" href="#pay" onClick={() => setTier('pro')}>এই প্ল্যান নিন</a>
             </div>
 
@@ -86,26 +86,26 @@ export default function PlanPicker({ children }) {
               <div className="per">
                 মাসে ৳{dur.plus.perMonth} {dur.plus.save && <span className="save">{dur.plus.save}</span>}
               </div>
-              <ul>{PLUS_FEATURES.map((f) => <li key={f}>{f}</li>)}</ul>
+              <ul>{features.plus.map((f) => <li key={f}>{f}</li>)}</ul>
               <a className="btn" href="#pay" onClick={() => setTier('plus')}>এই প্ল্যান নিন</a>
             </div>
           </div>
           {/* কাস্টম প্ল্যান: দাম লেখা নেই, WhatsApp-এ কথা বলে ঠিক হয় */}
           <div className="card plan custom">
             <div>
-              <h3>{CUSTOM_PLAN.title}</h3>
-              <p className="muted">{CUSTOM_PLAN.text}</p>
+              <h3>{custom.title}</h3>
+              <p className="muted">{custom.text}</p>
             </div>
             <a
               className="btn wa"
-              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(CUSTOM_PLAN.message)}`}
+              href={`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(custom.message)}`}
               target="_blank"
               rel="noopener noreferrer"
             >
               WhatsApp-এ কথা বলুন
             </a>
           </div>
-          <p className="note">প্রথমে অ্যাপ থেকে ১ মাসের ফ্রি ট্রায়াল নিয়ে দেখুন। ভালো লাগলে তারপর কিনুন।</p>
+          <p className="note">প্রথমে অ্যাপ থেকে {bn(trialDays)} দিনের ফ্রি ট্রায়াল নিয়ে দেখুন। ভালো লাগলে তারপর কিনুন।</p>
         </div>
       </section>
 

@@ -1,5 +1,7 @@
 import { loadPayInfo } from './payApi';
 import PayForm from './PayForm';
+import { buildDurations } from '../../plans/plans-data';
+import { loadSiteInfoFresh } from '../../siteInfo';
 
 /**
  * প্ল্যানের টাকা দেওয়ার পাতা — lendenhisab.com/pay/<কোড> (৭ ডিসেম্বর ২০২৬)।
@@ -36,6 +38,8 @@ export default async function PayPage({ params }) {
     );
   }
   const shops = info.shops ?? [];
+  // দাম ও ছাড় ডেটাবেস থেকে, সবসময় সর্বশেষ (জমার সময় actions.js-ও একই দাম নেয়)
+  const durations = buildDurations((await loadSiteInfoFresh()).prices);
   return (
     <div className="pay">
       <div className="lg-card pay-who">
@@ -58,7 +62,7 @@ export default async function PayPage({ params }) {
           <div className="pay-pending">আগের পেমেন্ট যাচাই হচ্ছে ({info.pending}টা)। নতুন করে টাকা পাঠানোর দরকার নেই।</div>
         ) : null}
       </div>
-      <PayForm token={token} />
+      <PayForm token={token} durations={durations} />
     </div>
   );
 }

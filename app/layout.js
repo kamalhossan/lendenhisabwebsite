@@ -1,6 +1,7 @@
 import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
+import WhatsAppFab from '@/components/WhatsAppFab';
 
 const SITE_URL = 'https://www.lendenhisab.com';
 
@@ -43,6 +44,7 @@ export default function RootLayout({ children }) {
         <Header />
         <main>{children}</main>
         <Footer />
+        <WhatsAppFab />
       </body>
     </html>
   );

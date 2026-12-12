@@ -5,11 +5,12 @@
  * TrxID ও নিজের নম্বর দিয়ে জমা। জমা হলে "প্ল্যান চালু হয়েছে — যাচাই হচ্ছে"।
  */
 import { useActionState, useState } from 'react';
-import { DURATIONS, DEFAULT_MONTHS } from '../../plans/plans-data';
+import { DEFAULT_MONTHS } from '../../plans/plans-data';
 import { submitPayment } from './actions';
 import PayQr from '../../plans/PayQr';
 
-export default function PayForm({ token }) {
+/** durations = সার্ভারের দাম ও ছাড় (ডেটাবেস থেকে, app/siteInfo.js) */
+export default function PayForm({ token, durations }) {
   const [plan, setPlan] = useState('pro');
   const [months, setMonths] = useState(DEFAULT_MONTHS);
   // নিয়ন্ত্রিত ঘর: React-এর form action জমার পরে ফর্ম খালি করে দেয় — ভুল হলে লেখা যেন না হারায়
@@ -17,7 +18,7 @@ export default function PayForm({ token }) {
   const [from, setFrom] = useState('');
   const [state, action, pending] = useActionState(submitPayment, null);
 
-  const dur = DURATIONS.find((d) => d.months === months);
+  const dur = durations.find((d) => d.months === months) ?? durations[0];
   const price = plan === 'plus' ? dur.plus.price : dur.price;
   const planName = plan === 'plus' ? 'পেইড প্লাস' : 'পেইড';
 
@@ -68,9 +69,9 @@ export default function PayForm({ token }) {
           ))}
         </div>
         <div className="dur" role="radiogroup" aria-label="মেয়াদ">
-          {DURATIONS.map((d) => (
+          {durations.map((d) => (
             <button key={d.months} type="button" role="radio" aria-checked={d.months === months} onClick={() => setMonths(d.months)}>
-              {d.label} {d.off && <span className="off">{d.off}</span>}
+              {d.label} {(plan === 'plus' ? d.plus.off : d.off) && <span className="off">{plan === 'plus' ? d.plus.off : d.off}</span>}
             </button>
           ))}
         </div>

@@ -180,6 +180,22 @@ footer nav a { color: var(--muted); font-weight: 600; }
 .doc ul { padding-left: 20px; }
 .doc li { margin: 5px 0; }
 
+/* "দোকান চালানোর আরও টুল": বড় পর্দায় ৪ কলাম (৮টা কার্ড = ২ সারি); ছোট পর্দায় .grid-এর নিয়ম */
+@media (min-width: 1100px) { .grid.four { grid-template-columns: repeat(4, 1fr); } }
+
+/* WhatsApp-এ কথা বলার ভাসমান বোতাম (সব পাতায়, /h/ ও /pay/ ছাড়া) — হালকা, বাইরের স্ক্রিপ্ট নেই */
+.wa-fab {
+  position: fixed; right: 18px; bottom: 18px; z-index: 50;
+  width: 56px; height: 56px; border-radius: 50%;
+  background: #1fa855; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 6px 18px rgba(18, 23, 43, 0.22);
+}
+.wa-fab:hover { background: #178a45; }
+.wa-fab:focus-visible { outline: 3px solid #12172b; outline-offset: 3px; }
+/* পাতার একদম নিচের লেখা (ফুটার) যেন বোতামের নিচে ঢাকা না থাকে */
+body { padding-bottom: 76px; }
+
 @media (max-width: 860px) {
   .hero .wrap { grid-template-columns: 1fr; }
   .hero h1 { font-size: 34px; }
