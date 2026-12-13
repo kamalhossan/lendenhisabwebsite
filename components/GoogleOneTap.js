@@ -3,13 +3,13 @@
  * Google-এর এক চাপে লগইন (One Tap) — অন্য সাইটের মতো পাতা খুললেই কোণে ছোট পপআপ (১৩ ডিসেম্বর ২০২৬,
  * মালিকের প্রশ্নে; ওয়েবসাইট ক্যানভাস ক০)। শুধু লগইন না থাকলে, শুধু যে পাতায় বসানো (হোম, প্ল্যান, অ্যাকাউন্ট) —
  * ক্রেতার হিসাবের পাতা (/h/) আর পেমেন্ট লিংকে (/pay/) নয়। Google-এর স্ক্রিপ্ট পাতা আঁকার পরে আলাদা লোড হয়।
- * লগইন হলে অ্যাপের একই অ্যাকাউন্ট (Supabase signInWithIdToken); অ্যাকাউন্টের পাতায় না থাকলে সেখানে নেয়।
+ * লগইন অ্যাপের একই অ্যাকাউন্টে (Supabase signInWithIdToken), সবসময় অ্যাকাউন্টের পাতায়।
  * Google Cloud-এ ওয়েব ক্লায়েন্টের "Authorized JavaScript origins"-এ সাইটের ঠিকানা থাকতে হবে।
  */
 import { useEffect } from 'react';
 
-// supabase-js (~৬৫ KB) হোম/প্ল্যান পাতায় আগেভাগে নামানো হয় না (লো-এন্ড ফোন) — লগইন আছে কিনা ব্রাউজারের
-// জমানো চাবি দেখে বোঝা, লাইব্রেরি নামে শুধু Google-এ চাপ দেওয়ার পরে
+// supabase-js (~৬৫ KB) হোম/প্ল্যান পাতায় নামানো হয় না (লো-এন্ড ফোন) — লগইন আছে কিনা ব্রাউজারের
+// জমানো চাবি দেখে বোঝা
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID || '';
 const hasSession = () => {
   try {
@@ -20,6 +20,9 @@ const hasSession = () => {
 };
 
 let started = false;
+
+/** হোম/প্ল্যানে বাছা Google অ্যাকাউন্টের টোকেন — অ্যাকাউন্টের পাতা পড়ে মুছে দেয় */
+export const PENDING_KEY = 'lh_google_cred';
 
 export default function GoogleOneTap({ onLogin, buttonId }) {
   useEffect(() => {
@@ -34,14 +37,18 @@ export default function GoogleOneTap({ onLogin, buttonId }) {
           auto_select: false,
           cancel_on_tap_outside: true,
           itp_support: true,
-          callback: async ({ credential }) => {
-            const { supa } = await import('../app/account/supa');
-            const client = supa();
-            if (!client) return;
-            const { error } = await client.auth.signInWithIdToken({ provider: 'google', token: credential });
-            if (error) return;
-            if (onLogin) onLogin();
-            else window.location.href = '/account/';
+          // লগইন নিজে সবসময় অ্যাকাউন্টের পাতায় (AccountClient) — সেখানে "লগইন হচ্ছে…" আর ভুল দেখা যায়।
+          // হোম/প্ল্যান থেকে Google-এর টোকেন এই ট্যাবের sessionStorage-এ রেখে সেখানে যাওয়া (URL-এ নয়)।
+          // আগে হোমেই চুপচাপ লগইন হতো, ব্যর্থ হলে কিছু দেখা যেত না (১৩ ডিসেম্বর ২০২৬, মালিকের পরীক্ষায় ধরা)।
+          callback: ({ credential }) => {
+            if (!credential) return;
+            if (onLogin) return onLogin(credential);
+            try {
+              sessionStorage.setItem(PENDING_KEY, credential);
+            } catch {
+              /* sessionStorage না থাকলে অ্যাকাউন্টের পাতায় আবার বাছতে হবে */
+            }
+            window.location.href = '/account/';
           },
         });
         if (buttonId) {

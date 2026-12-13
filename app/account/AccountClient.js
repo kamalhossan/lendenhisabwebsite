@@ -4,11 +4,10 @@
  * লগইন: Google (এক চাপে/বোতাম) বা ইমেইল-পাসওয়ার্ড — অ্যাপের একই অ্যাকাউন্ট। কেনা শুধু দোকানের মালিক।
  */
 import { useCallback, useEffect, useState } from 'react';
-import GoogleOneTap from '@/components/GoogleOneTap';
+import GoogleOneTap, { PENDING_KEY } from '@/components/GoogleOneTap';
 import { DEFAULT_MONTHS, DEFAULT_SITE, bn, planSubLine } from '../plans/plans-data';
 import { GOOGLE_CLIENT_ID, createOrder, loadAccount, supa } from './supa';
 
-const noop = () => {}; // লগইন হলে onAuthStateChange নিজেই পাতা বদলায়
 const PLAN_NAME = { pro: 'পেইড', plus: 'পেইড প্লাস', free: 'ফ্রি' };
 const ERRORS = {
   not_owner: 'প্ল্যান নেন দোকানের মালিক। আপনি কর্মচারী হলে মালিককে জানান।',
@@ -31,15 +30,41 @@ export default function AccountClient({ durations, limits = DEFAULT_SITE.limits 
   const [acc, setAcc] = useState(null);
   const [accErr, setAccErr] = useState('');
 
+  const [gErr, setGErr] = useState('');
+
+  /** Google-এর টোকেন দিয়ে লগইন; সফল হলে onAuthStateChange পাতা বদলায় */
+  const googleLogin = useCallback(
+    async (credential) => {
+      if (!client) return;
+      setGErr('');
+      setSession(undefined); // "লোড হচ্ছে…"
+      const { data, error } = await client.auth.signInWithIdToken({ provider: 'google', token: credential });
+      if (error || !data?.session) {
+        setGErr('Google দিয়ে লগইন হয়নি। আবার চেষ্টা করুন, বা অ্যাপে যে ইমেইল দিয়েছেন সেটা দিয়ে ঢুকুন।');
+        setSession(null);
+      } else setSession(data.session);
+    },
+    [client],
+  );
+
   useEffect(() => {
     if (!client) return setSession(null);
-    client.auth
-      .getSession()
-      .then(({ data }) => setSession(data.session ?? null))
-      .catch(() => setSession(null));
+    let pending = null;
+    try {
+      pending = sessionStorage.getItem(PENDING_KEY);
+      if (pending) sessionStorage.removeItem(PENDING_KEY);
+    } catch {
+      pending = null;
+    }
+    if (pending) void googleLogin(pending);
+    else
+      client.auth
+        .getSession()
+        .then(({ data }) => setSession(data.session ?? null))
+        .catch(() => setSession(null));
     const { data } = client.auth.onAuthStateChange((_e, s) => setSession(s ?? null));
     return () => data.subscription.unsubscribe();
-  }, [client]);
+  }, [client, googleLogin]);
 
   const reload = useCallback(async () => {
     if (!session) return;
@@ -64,7 +89,7 @@ export default function AccountClient({ durations, limits = DEFAULT_SITE.limits 
     );
   }
   if (session === undefined) return <Shell><p className="muted" style={{ textAlign: 'center' }}>লোড হচ্ছে…</p></Shell>;
-  if (!session) return <Login client={client} />;
+  if (!session) return <Login client={client} googleErr={gErr} onGoogle={googleLogin} />;
 
   return (
     <Shell>
@@ -234,7 +259,7 @@ function Orders({ orders }) {
   );
 }
 
-function Login({ client }) {
+function Login({ client, googleErr, onGoogle }) {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [busy, setBusy] = useState(false);
@@ -258,8 +283,9 @@ function Login({ client }) {
       <div className="lg-card acc-login">
         {GOOGLE_CLIENT_ID ? (
           <>
+            {googleErr ? <p className="pay-err">{googleErr}</p> : null}
             <div id="g-btn" className="acc-gbtn" />
-            <GoogleOneTap buttonId="g-btn" onLogin={noop} />
+            <GoogleOneTap buttonId="g-btn" onLogin={onGoogle} />
             <div className="acc-or">অথবা ইমেইল দিয়ে</div>
           </>
         ) : null}
