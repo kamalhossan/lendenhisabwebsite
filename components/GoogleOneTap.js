@@ -21,6 +21,16 @@ const hasSession = () => {
 
 let started = false;
 
+function randomNonce() {
+  const a = new Uint8Array(24);
+  crypto.getRandomValues(a);
+  return Array.from(a, (b) => b.toString(16).padStart(2, '0')).join('');
+}
+async function sha256Hex(text) {
+  const d = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
+  return Array.from(new Uint8Array(d), (b) => b.toString(16).padStart(2, '0')).join('');
+}
+
 /** হোম/প্ল্যানে বাছা Google অ্যাকাউন্টের টোকেন — অ্যাকাউন্টের পাতা পড়ে মুছে দেয় */
 export const PENDING_KEY = 'lh_google_cred';
 
@@ -29,11 +39,18 @@ export default function GoogleOneTap({ onLogin, buttonId }) {
     if (!GOOGLE_CLIENT_ID || !process.env.NEXT_PUBLIC_SUPABASE_URL || hasSession()) return;
     let cancelled = false;
     {
-      const init = () => {
+      const init = async () => {
         const g = window.google?.accounts?.id;
         if (!g || cancelled) return;
+        // nonce (১৩ ডিসেম্বর ২০২৬ বাগ): Chrome-এর কোণের পপআপ (FedCM) টোকেনে nonce বসায়, তখন Supabase
+        // "nonce দুই দিকে থাকতে হবে" বলে লগইন ফেরায়। তাই নিজেরা এলোমেলো nonce বানাই — Google পায় তার SHA-256,
+        // Supabase পায় আসলটা (Supabase-এর One Tap নির্দেশনার নিয়ম)।
+        const nonce = randomNonce();
+        const hashed = await sha256Hex(nonce);
+        if (cancelled) return;
         g.initialize({
           client_id: GOOGLE_CLIENT_ID,
+          nonce: hashed,
           auto_select: false,
           cancel_on_tap_outside: true,
           itp_support: true,
@@ -42,9 +59,9 @@ export default function GoogleOneTap({ onLogin, buttonId }) {
           // আগে হোমেই চুপচাপ লগইন হতো, ব্যর্থ হলে কিছু দেখা যেত না (১৩ ডিসেম্বর ২০২৬, মালিকের পরীক্ষায় ধরা)।
           callback: ({ credential }) => {
             if (!credential) return;
-            if (onLogin) return onLogin(credential);
+            if (onLogin) return onLogin(credential, nonce);
             try {
-              sessionStorage.setItem(PENDING_KEY, credential);
+              sessionStorage.setItem(PENDING_KEY, JSON.stringify({ c: credential, n: nonce }));
             } catch {
               /* sessionStorage না থাকলে অ্যাকাউন্টের পাতায় আবার বাছতে হবে */
             }
@@ -60,12 +77,12 @@ export default function GoogleOneTap({ onLogin, buttonId }) {
           g.prompt();
         }
       };
-      if (window.google?.accounts?.id) init();
+      if (window.google?.accounts?.id) void init();
       else {
         const s = document.createElement('script');
         s.src = 'https://accounts.google.com/gsi/client';
         s.async = true;
-        s.onload = init;
+        s.onload = () => void init();
         document.head.appendChild(s);
       }
     }

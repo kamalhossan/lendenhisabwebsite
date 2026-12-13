@@ -39,12 +39,17 @@ export default function AccountClient({ durations, limits = DEFAULT_SITE.limits 
 
   /** Google-এর টোকেন দিয়ে লগইন; সফল হলে onAuthStateChange পাতা বদলায় */
   const googleLogin = useCallback(
-    async (credential) => {
+    async (credential, nonce) => {
       if (!client) return;
       setGErr('');
       setSession(undefined); // "লোড হচ্ছে…"
-      const { data, error } = await client.auth.signInWithIdToken({ provider: 'google', token: credential });
+      const { data, error } = await client.auth.signInWithIdToken({
+        provider: 'google',
+        token: credential,
+        ...(nonce ? { nonce } : {}),
+      });
       if (error || !data?.session) {
+        if (error) console.warn('Google লগইন:', error.message); // কারণ খুঁজতে (ব্রাউজারের Console)
         setGErr('Google দিয়ে লগইন হয়নি। আবার চেষ্টা করুন, বা অ্যাপে যে ইমেইল দিয়েছেন সেটা দিয়ে ঢুকুন।');
         setSession(null);
       } else setSession(data.session);
@@ -61,7 +66,16 @@ export default function AccountClient({ durations, limits = DEFAULT_SITE.limits 
     } catch {
       pending = null;
     }
-    if (pending) void googleLogin(pending);
+    if (pending) {
+      let c = pending;
+      let n;
+      try {
+        ({ c, n } = JSON.parse(pending));
+      } catch {
+        /* পুরোনো ধরন: শুধু টোকেন */
+      }
+      void googleLogin(c, n);
+    }
     else
       client.auth
         .getSession()
