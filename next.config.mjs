@@ -31,6 +31,13 @@ const nextConfig = {
         permanent: false,
       },
       {
+        // ইউটিউবের প্রোমোশন/বিজ্ঞাপন — Play Console-এ install-এর উৎস আলাদা দেখতে (১৪ ডিসেম্বর ২০২৬)
+        source: "/yt",
+        destination:
+          "https://play.google.com/store/apps/details?id=com.kamalhossan.lendenhisab&referrer=utm_source%3Dyoutube%26utm_medium%3Dpromotion",
+        permanent: false,
+      },
+      {
         source: "/fb",
         destination:
           "https://play.google.com/store/apps/details?id=com.kamalhossan.lendenhisab&referrer=utm_source%3Dfacebook%26utm_medium%3Dpage",
