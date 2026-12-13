@@ -201,7 +201,7 @@ body { padding-bottom: 76px; }
   .hero h1 { font-size: 34px; }
   .grid, .steps { grid-template-columns: 1fr 1fr; }
   .plans.three { grid-template-columns: 1fr; max-width: 520px; }
-  .nav-links a:not(.btn) { display: none; }
+  .nav-links a:not(.btn):not(.nav-acc) { display: none; }
 }
 @media (max-width: 560px) {
   .wrap { padding: 0 16px; }
@@ -309,3 +309,22 @@ body { padding-bottom: 76px; }
 .payqr-side { flex: 1; min-width: 200px; display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
 .payqr-side p { margin: 0 0 8px; max-width: 340px; }
 @media (max-width: 560px) { .payqr { flex-direction: column; align-items: center; text-align: center; } .payqr img { max-width: 260px; } .payqr-side { align-items: center; text-align: center; } }
+
+/* আমার অ্যাকাউন্ট (১৩ ডিসেম্বর ২০২৬) — পেমেন্ট পাতার কাঠামো (.pay, .lg-card, .pay-plans, .dur) ব্যবহার করে */
+.acc-name { font-size: 22px; margin: 2px 0 6px; }
+.acc-plan { display: flex; align-items: center; gap: 8px; font-size: 18px; }
+.acc-tag { display: inline-flex; align-items: center; padding: 1px 9px; border-radius: 10px; font-size: 12px; font-weight: 700; }
+.acc-tag.ok { background: var(--tint); color: var(--green); }
+.acc-tag.wa { background: #fff3d6; color: #7a4b00; }
+.acc-tag.lo { background: var(--red-tint); color: #b91c1c; }
+.acc-orders { display: flex; flex-direction: column; margin-top: 6px; }
+.acc-order { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 9px 0; }
+.acc-order + .acc-order { border-top: 1px solid #eef0f8; }
+.acc-methods { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 10px; }
+.acc-methods span { font-size: 12px; font-weight: 700; border: 1px solid var(--line); border-radius: 8px; padding: 2px 8px; background: #fff; color: #3a4056; }
+.acc-login { display: flex; flex-direction: column; gap: 12px; }
+.acc-gbtn { display: flex; justify-content: center; min-height: 44px; }
+.acc-or { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 13px; }
+.acc-or::before, .acc-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.acc-logout { background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; margin: 4px auto 0; cursor: pointer; }
+.acc-bad { background: var(--red-tint); color: #b91c1c; }

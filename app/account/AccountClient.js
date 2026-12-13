@@ -1,0 +1,286 @@
+'use client';
+/**
+ * আমার অ্যাকাউন্টের চলমান অংশ (ওয়েবসাইট ক্যানভাস ক১ লগইন, ক২ অ্যাকাউন্ট, ক৪ প্ল্যান কেনা)।
+ * লগইন: Google (এক চাপে/বোতাম) বা ইমেইল-পাসওয়ার্ড — অ্যাপের একই অ্যাকাউন্ট। কেনা শুধু দোকানের মালিক।
+ */
+import { useCallback, useEffect, useState } from 'react';
+import GoogleOneTap from '@/components/GoogleOneTap';
+import { DEFAULT_MONTHS, DEFAULT_SITE, bn, planSubLine } from '../plans/plans-data';
+import { GOOGLE_CLIENT_ID, createOrder, loadAccount, supa } from './supa';
+
+const noop = () => {}; // লগইন হলে onAuthStateChange নিজেই পাতা বদলায়
+const PLAN_NAME = { pro: 'পেইড', plus: 'পেইড প্লাস', free: 'ফ্রি' };
+const ERRORS = {
+  not_owner: 'প্ল্যান নেন দোকানের মালিক। আপনি কর্মচারী হলে মালিককে জানান।',
+  too_many: 'একটু পরে আবার চেষ্টা করুন।',
+  not_ready: 'অনলাইনে টাকা দেওয়া এখনো চালু হয়নি। WhatsApp-এ যোগাযোগ করুন।',
+  gateway: 'পেমেন্টের পাতা খোলা যায়নি। একটু পরে আবার চেষ্টা করুন।',
+  login: 'আবার লগইন করুন।',
+};
+
+export function dhakaDate(iso) {
+  if (!iso) return '';
+  return new Intl.DateTimeFormat('bn-BD', { timeZone: 'Asia/Dhaka', day: 'numeric', month: 'long', year: 'numeric' }).format(
+    new Date(iso),
+  );
+}
+
+export default function AccountClient({ durations, limits = DEFAULT_SITE.limits }) {
+  const client = supa();
+  const [session, setSession] = useState(undefined); // undefined = জানা হচ্ছে
+  const [acc, setAcc] = useState(null);
+  const [accErr, setAccErr] = useState('');
+
+  useEffect(() => {
+    if (!client) return setSession(null);
+    client.auth.getSession().then(({ data }) => setSession(data.session ?? null));
+    const { data } = client.auth.onAuthStateChange((_e, s) => setSession(s ?? null));
+    return () => data.subscription.unsubscribe();
+  }, [client]);
+
+  const reload = useCallback(async () => {
+    if (!session) return;
+    setAccErr('');
+    const r = await loadAccount(session.access_token);
+    if (r?.ok) setAcc(r.account);
+    else setAccErr('তথ্য আনা যায়নি। পাতাটা আবার খুলুন।');
+  }, [session]);
+
+  useEffect(() => {
+    if (session) void reload();
+    else setAcc(null);
+  }, [session, reload]);
+
+  if (!client) {
+    return (
+      <Shell>
+        <div className="lg-card" style={{ textAlign: 'center' }}>
+          <p className="muted">অ্যাকাউন্টের পাতা এখনো চালু হয়নি। WhatsApp-এ যোগাযোগ করুন।</p>
+        </div>
+      </Shell>
+    );
+  }
+  if (session === undefined) return <Shell><p className="muted" style={{ textAlign: 'center' }}>লোড হচ্ছে…</p></Shell>;
+  if (!session) return <Login client={client} />;
+
+  return (
+    <Shell>
+      {accErr ? <p className="pay-err">{accErr}</p> : null}
+      {!acc ? (
+        <p className="muted" style={{ textAlign: 'center' }}>লোড হচ্ছে…</p>
+      ) : (
+        <>
+          <div>
+            <div className="muted small">আসসালামু আলাইকুম,</div>
+            <h1 className="acc-name">{acc.name || acc.email}</h1>
+            {acc.shops?.length ? (
+              <div className="pay-shops">
+                {acc.shops.map((s) => (
+                  <span key={s.code} className="pay-shop">
+                    {s.name} <span className="muted">· {s.code}</span>
+                  </span>
+                ))}
+              </div>
+            ) : null}
+          </div>
+          <PlanNow acc={acc} />
+          {acc.owner ? (
+            <BuyPlan token={session.access_token} durations={durations} limits={limits} current={acc} />
+          ) : (
+            <div className="lg-card">
+              <p style={{ margin: 0 }}>
+                {acc.staff_of
+                  ? `আপনি "${acc.staff_of}" দোকানের কর্মচারী — প্ল্যান নেন দোকানের মালিক।`
+                  : 'এই অ্যাকাউন্টে কোনো দোকান নেই। আগে অ্যাপে খাতা খুলুন।'}
+              </p>
+            </div>
+          )}
+          <Orders orders={acc.orders ?? []} />
+          <button type="button" className="acc-logout" onClick={() => client.auth.signOut()}>
+            লগআউট
+          </button>
+        </>
+      )}
+    </Shell>
+  );
+}
+
+function Shell({ children }) {
+  return <div className="pay acc">{children}</div>;
+}
+
+function PlanNow({ acc }) {
+  const paid = (acc.plan === 'pro' || acc.plan === 'plus') && acc.until && new Date(acc.until) > new Date();
+  const left = paid ? Math.ceil((new Date(acc.until) - Date.now()) / 86400000) : 0;
+  return (
+    <div className="lg-card">
+      <div className="muted small">প্ল্যান</div>
+      <div className="acc-plan">
+        <b>{paid ? (acc.trial ? 'ট্রায়াল' : PLAN_NAME[acc.plan]) : 'ফ্রি'}</b>
+        {paid ? <span className="acc-tag ok">চলছে</span> : null}
+      </div>
+      {paid ? (
+        <div className="muted small">
+          মেয়াদ {dhakaDate(acc.until)} পর্যন্ত ({bn(left)} দিন বাকি)
+        </div>
+      ) : acc.until ? (
+        <div className="muted small">আগের মেয়াদ শেষ: {dhakaDate(acc.until)}</div>
+      ) : null}
+    </div>
+  );
+}
+
+function BuyPlan({ token, durations, limits, current }) {
+  const [plan, setPlan] = useState(current.plan === 'pro' ? 'pro' : 'plus');
+  const [months, setMonths] = useState(DEFAULT_MONTHS);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const dur = durations.find((d) => d.months === months) ?? durations[0];
+  const price = plan === 'plus' ? dur.plus.price : dur.price;
+
+  async function pay() {
+    setBusy(true);
+    setErr('');
+    const r = await createOrder(token, plan, months);
+    if (r?.ok && r.url) {
+      window.location.href = r.url;
+      return;
+    }
+    setErr(ERRORS[r?.error] ?? 'এখন হচ্ছে না। একটু পরে আবার চেষ্টা করুন।');
+    setBusy(false);
+  }
+
+  return (
+    <div className="lg-card">
+      <b>{current.plan === 'free' ? 'প্ল্যান নিন' : 'মেয়াদ বাড়ান বা প্ল্যান বদলান'}</b>
+      <div className="pay-plans" role="radiogroup" aria-label="প্ল্যান">
+        {[
+          ['pro', 'পেইড', planSubLine(limits.pro)],
+          ['plus', 'পেইড প্লাস', planSubLine(limits.plus)],
+        ].map(([key, name, sub]) => (
+          <button key={key} type="button" role="radio" aria-checked={plan === key} onClick={() => setPlan(key)}>
+            <b>{name}</b>
+            <span>{sub}</span>
+          </button>
+        ))}
+      </div>
+      <div className="dur" role="radiogroup" aria-label="মেয়াদ">
+        {durations.map((d) => (
+          <button key={d.months} type="button" role="radio" aria-checked={d.months === months} onClick={() => setMonths(d.months)}>
+            {d.label}{' '}
+            {(plan === 'plus' ? d.plus.off : d.off) && <span className="off">{plan === 'plus' ? d.plus.off : d.off}</span>}
+          </button>
+        ))}
+      </div>
+      <div className="pay-total">
+        মোট <b>৳{price}</b> <span className="muted">· {PLAN_NAME[plan]}, {dur.label}</span>
+      </div>
+      <p className="muted small" style={{ margin: '6px 0 0' }}>
+        এখনকার মেয়াদ চললে নতুন মেয়াদ তার পর থেকে যোগ হবে।
+      </p>
+      {err ? <p className="pay-err">{err}</p> : null}
+      <button type="button" className="btn pay-submit" disabled={busy} onClick={pay}>
+        {busy ? 'খোলা হচ্ছে…' : `পরিশোধ করুন · ৳${price}`}
+      </button>
+      <div className="acc-methods" aria-label="যেভাবে দেওয়া যায়">
+        <span>বিকাশ</span>
+        <span>নগদ</span>
+        <span>রকেট</span>
+        <span>উপায়</span>
+        <span>কার্ড</span>
+      </div>
+      <p className="muted small" style={{ textAlign: 'center', margin: '6px 0 0' }}>
+        PayStation-এর নিরাপদ পাতায় যাবেন
+      </p>
+    </div>
+  );
+}
+
+function Orders({ orders }) {
+  if (!orders.length) return null;
+  const tag = { paid: ['ok', 'চালু হয়েছে'], pending: ['wa', 'অপেক্ষায়'], failed: ['lo', 'হয়নি'] };
+  return (
+    <div className="lg-card">
+      <b>কেনার ইতিহাস</b>
+      <div className="acc-orders">
+        {orders.map((o) => {
+          const [cls, text] = tag[o.status] ?? tag.pending;
+          return (
+            <div key={o.invoice} className="acc-order">
+              <div>
+                <b>
+                  {o.kind === 'sms' ? `${bn(o.sms_qty)} SMS` : `${PLAN_NAME[o.plan]} · ${bn(o.months)} মাস`}
+                </b>
+                <div className="muted small">
+                  {dhakaDate(o.created_at)} · ৳{bn(o.amount)}
+                  {o.method ? ` · ${o.method}` : ''}
+                </div>
+              </div>
+              <span className={`acc-tag ${cls}`}>{text}</span>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+}
+
+function Login({ client }) {
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+
+  async function submit(e) {
+    e.preventDefault();
+    setBusy(true);
+    setErr('');
+    const { error } = await client.auth.signInWithPassword({ email: email.trim(), password });
+    if (error) setErr('ইমেইল বা পাসওয়ার্ড মেলেনি।');
+    setBusy(false);
+  }
+
+  return (
+    <Shell>
+      <h1 className="acc-name">আমার অ্যাকাউন্ট</h1>
+      <p className="muted" style={{ margin: 0 }}>
+        অ্যাপে যে অ্যাকাউন্টে আছেন, সেটা দিয়েই লগইন করুন। এখান থেকে প্ল্যান নিতে পারবেন।
+      </p>
+      <div className="lg-card acc-login">
+        {GOOGLE_CLIENT_ID ? (
+          <>
+            <div id="g-btn" className="acc-gbtn" />
+            <GoogleOneTap buttonId="g-btn" onLogin={noop} />
+            <div className="acc-or">অথবা ইমেইল দিয়ে</div>
+          </>
+        ) : null}
+        <form onSubmit={submit} className="form pay-fields">
+          <label>
+            ইমেইল
+            <input type="email" autoComplete="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+          </label>
+          <label>
+            পাসওয়ার্ড
+            <input
+              type="password"
+              autoComplete="current-password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+          </label>
+          {err ? <p className="pay-err">{err}</p> : null}
+          <button type="submit" className="btn pay-submit" disabled={busy}>
+            {busy ? 'লগইন হচ্ছে…' : 'লগইন'}
+          </button>
+        </form>
+        <p className="muted small" style={{ textAlign: 'center', margin: 0 }}>
+          পাসওয়ার্ড ভুলে গেলে অ্যাপের লগইন পাতার "পাসওয়ার্ড ভুলে গেছেন?" থেকে নতুন করুন।
+        </p>
+      </div>
+      <div className="lg-card">
+        <span className="muted small">অ্যাকাউন্ট নেই? আগে অ্যাপ নামিয়ে খাতা খুলুন — অ্যাকাউন্ট খোলা শুধু অ্যাপে।</span>
+      </div>
+    </Shell>
+  );
+}

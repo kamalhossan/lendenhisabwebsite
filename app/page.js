@@ -1,3 +1,4 @@
+import GoogleOneTap from '@/components/GoogleOneTap';
 import { bn } from './plans/plans-data';
 import { loadSiteInfo } from './siteInfo';
 
@@ -12,6 +13,8 @@ export default async function Page() {
   const { free, pro, plus } = site.limits;
   return (
     <>
+      {/* Google-এ এক চাপে লগইন (লগইন না থাকলে কোণে ছোট পপআপ) — লগইন হলে /account */}
+      <GoogleOneTap />
 
   <section className="hero">
     <div className="wrap">

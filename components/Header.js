@@ -18,6 +18,7 @@ export default function Header() {
           <Link href="/#how">কীভাবে চলে</Link>
           <Link href="/plans/">দাম</Link>
           <Link href="/#faq">প্রশ্ন</Link>
+          <Link className="nav-acc" href="/account/">অ্যাকাউন্ট</Link>
           {/* সরাসরি Google Play (৫ ডিসেম্বর ২০২৬, মালিকের নির্দেশ) — আগে হোমের #download অংশে যেত */}
           <a className="btn sm" href={PLAY_URL} target="_blank" rel="noopener">ডাউনলোড</a>
         </nav>

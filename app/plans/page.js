@@ -1,3 +1,4 @@
+import GoogleOneTap from "@/components/GoogleOneTap";
 import PlanPicker from "./PlanPicker";
 import { bn, buildDurations, compareRows, customPlan, planFaq, planFeatures } from "./plans-data";
 import { loadSiteInfo, SITE_REVALIDATE } from "../siteInfo";
@@ -30,6 +31,8 @@ export default async function PlansPage() {
   const durations = buildDurations(site.prices);
   return (
     <>
+      {/* Google-এ এক চাপে লগইন (লগইন না থাকলে কোণে ছোট পপআপ) — লগইন হলে /account */}
+      <GoogleOneTap />
       {/* ১. শিরোনাম */}
       <section className="plans-hero">
         <div className="wrap">
