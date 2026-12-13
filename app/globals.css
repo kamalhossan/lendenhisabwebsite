@@ -328,3 +328,28 @@ body { padding-bottom: 76px; }
 .acc-or::before, .acc-or::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .acc-logout { background: none; border: 0; color: var(--muted); font: inherit; font-size: 14px; margin: 4px auto 0; cursor: pointer; }
 .acc-bad { background: var(--red-tint); color: #b91c1c; }
+
+/* অ্যাকাউন্ট: কেনার পথ (অনলাইনে | বাংলা QR) আর QR ফর্ম */
+.acc-method{margin-top:14px}
+.acc-qr{margin-top:14px}
+.acc-qr .pay-fields{margin-top:12px}
+
+/* হেডার: অ্যাকাউন্ট বোতাম আর ছোট পর্দা (১৩ ডিসেম্বর ২০২৬, মালিকের ফোনে নাম দুই লাইনে ভাঙছিল) */
+.brand { white-space: nowrap; flex-shrink: 0; }
+.nav-links .nav-acc { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.nav-links .nav-acc svg { flex-shrink: 0; }
+.nav-links .btn { white-space: nowrap; }
+@media (max-width: 860px) {
+  .nav-links { gap: 8px; }
+  .nav-links .nav-acc { min-height: 40px; padding: 0 12px; border-radius: 12px; background: var(--tint); color: var(--green); font-size: 14px; }
+  .nav-links .nav-acc:hover { text-decoration: none; }
+}
+@media (max-width: 420px) {
+  .nav .wrap { gap: 8px; }
+  .brand { font-size: 17px; gap: 8px; }
+  .brand img { width: 32px; height: 32px; border-radius: 9px; }
+  .nav-links .btn.sm { padding: 0 12px; font-size: 14px; }
+  /* শুধু আইকন, গোল */
+  .nav-links .nav-acc { width: 40px; padding: 0; justify-content: center; }
+  .nav-links .nav-acc span { display: none; }
+}

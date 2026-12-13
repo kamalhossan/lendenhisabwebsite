@@ -6,7 +6,8 @@
 import { useCallback, useEffect, useState } from 'react';
 import GoogleOneTap, { PENDING_KEY } from '@/components/GoogleOneTap';
 import { DEFAULT_MONTHS, DEFAULT_SITE, bn, planSubLine } from '../plans/plans-data';
-import { GOOGLE_CLIENT_ID, createOrder, loadAccount, supa } from './supa';
+import { GOOGLE_CLIENT_ID, createOrder, loadAccount, submitQr, supa } from './supa';
+import PayQr from '../plans/PayQr';
 
 const PLAN_NAME = { pro: 'পেইড', plus: 'পেইড প্লাস', free: 'ফ্রি' };
 const ERRORS = {
@@ -15,6 +16,10 @@ const ERRORS = {
   not_ready: 'অনলাইনে টাকা দেওয়া এখনো চালু হয়নি। WhatsApp-এ যোগাযোগ করুন।',
   gateway: 'পেমেন্টের পাতা খোলা যায়নি। একটু পরে আবার চেষ্টা করুন।',
   login: 'আবার লগইন করুন।',
+  // বাংলা QR (pay_request_submit-এর ফল)
+  bad_input: 'TrxID আর মোবাইল নম্বর ঠিকমতো লিখুন।',
+  dup_trx: 'এই TrxID আগেই জমা হয়েছে।',
+  bad_link: 'এখন জমা দেওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।',
 };
 
 export function dhakaDate(iso) {
@@ -70,7 +75,7 @@ export default function AccountClient({ durations, limits = DEFAULT_SITE.limits 
     if (!session) return;
     setAccErr('');
     const r = await loadAccount(session.access_token);
-    if (r?.ok) setAcc(r.account);
+    if (r?.ok) setAcc({ ...r.account, gateway: Boolean(r.gateway) });
     else setAccErr('তথ্য আনা যায়নি। পাতাটা আবার খুলুন।');
   }, [session]);
 
@@ -119,7 +124,7 @@ export default function AccountClient({ durations, limits = DEFAULT_SITE.limits 
           </div>
           <PlanNow acc={acc} />
           {acc.owner ? (
-            <BuyPlan token={session.access_token} durations={durations} limits={limits} current={acc} />
+            <BuyPlan token={session.access_token} durations={durations} limits={limits} current={acc} onDone={reload} />
           ) : (
             <div className="lg-card">
               <p style={{ margin: 0 }}>
@@ -164,11 +169,21 @@ function PlanNow({ acc }) {
   );
 }
 
-function BuyPlan({ token, durations, limits, current }) {
+/**
+ * প্ল্যান কেনা। দুই পথ (১৩ ডিসেম্বর ২০২৬, মালিকের প্রস্তাব):
+ * - বাংলা QR: স্ক্যান করে দিয়ে TrxID জমা → সাথে সাথে ৩ দিনের সাময়িক প্ল্যান, যাচাই শেষে পুরো মেয়াদ
+ *   (পেমেন্ট লিংকের একই নিয়ম; লগইন থাকায় আলাদা লিংক লাগে না)।
+ * - অনলাইনে (PayStation): টাকা দিলেই পুরো মেয়াদ। secrets বসানো না থাকলে (acc.gateway false) দেখায় না।
+ */
+function BuyPlan({ token, durations, limits, current, onDone }) {
   const [plan, setPlan] = useState(current.plan === 'pro' ? 'pro' : 'plus');
   const [months, setMonths] = useState(DEFAULT_MONTHS);
+  const [method, setMethod] = useState(current.gateway ? 'gateway' : 'qr');
+  const [trx, setTrx] = useState('');
+  const [from, setFrom] = useState('');
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
+  const [done, setDone] = useState(null); // { provisional }
   const dur = durations.find((d) => d.months === months) ?? durations[0];
   const price = plan === 'plus' ? dur.plus.price : dur.price;
 
@@ -182,6 +197,50 @@ function BuyPlan({ token, durations, limits, current }) {
     }
     setErr(ERRORS[r?.error] ?? 'এখন হচ্ছে না। একটু পরে আবার চেষ্টা করুন।');
     setBusy(false);
+  }
+
+  async function sendQr(e) {
+    e.preventDefault();
+    const t = trx.replace(/[^0-9A-Za-z]/g, '').toUpperCase(); // ফাঁকা/ড্যাশ বাদ
+    const f = from.replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d)).replace(/[^0-9]/g, '');
+    if (!/^[A-Z0-9]{6,20}$/.test(t)) return setErr('টাকা দেওয়ার মেসেজ থেকে TrxID ঠিকমতো লিখুন।');
+    if (!/^(?:88)?01[3-9]\d{8}$/.test(f)) return setErr('যে নম্বর থেকে টাকা দিয়েছেন সেটা লিখুন (01XXXXXXXXX)।');
+    setBusy(true);
+    setErr('');
+    const r = await submitQr(token, plan, months, t, f);
+    setBusy(false);
+    if (r?.ok) {
+      setDone({ provisional: Boolean(r.provisional) });
+      onDone?.(); // ওপরের "এখনকার প্ল্যান" হালনাগাদ
+      return;
+    }
+    setErr(ERRORS[r?.error] ?? 'এখন জমা দেওয়া যাচ্ছে না। একটু পরে আবার চেষ্টা করুন।');
+  }
+
+  if (done) {
+    return (
+      <div className="lg-card pay-done">
+        <div className="pay-done-ic" aria-hidden="true">✓</div>
+        {done.provisional ? (
+          <>
+            <h2>প্ল্যান চালু হয়েছে</h2>
+            <p>
+              আপনার {PLAN_NAME[plan]} প্ল্যান এখনই ৩ দিনের জন্য চালু। পেমেন্ট যাচাই হলে পুরো মেয়াদ ({dur.label}) বসবে আর
+              অ্যাপে খবর পাবেন। অ্যাপটা একবার বন্ধ করে আবার খুলুন।
+            </p>
+            <p className="small muted">TrxID ভুল হলে প্ল্যান আগের অবস্থায় ফিরে যাবে।</p>
+          </>
+        ) : (
+          <>
+            <h2>পেমেন্ট জমা হয়েছে</h2>
+            <p>
+              আপনার এখনকার প্ল্যান চলছে। পেমেন্ট যাচাই হলে নতুন মেয়াদ ({dur.label}) তার সাথে যোগ হবে আর অ্যাপে খবর
+              পাবেন।
+            </p>
+          </>
+        )}
+      </div>
+    );
   }
 
   return (
@@ -212,20 +271,58 @@ function BuyPlan({ token, durations, limits, current }) {
       <p className="muted small" style={{ margin: '6px 0 0' }}>
         এখনকার মেয়াদ চললে নতুন মেয়াদ তার পর থেকে যোগ হবে।
       </p>
-      {err ? <p className="pay-err">{err}</p> : null}
-      <button type="button" className="btn pay-submit" disabled={busy} onClick={pay}>
-        {busy ? 'খোলা হচ্ছে…' : `পরিশোধ করুন · ৳${price}`}
-      </button>
-      <div className="acc-methods" aria-label="যেভাবে দেওয়া যায়">
-        <span>বিকাশ</span>
-        <span>নগদ</span>
-        <span>রকেট</span>
-        <span>উপায়</span>
-        <span>কার্ড</span>
-      </div>
-      <p className="muted small" style={{ textAlign: 'center', margin: '6px 0 0' }}>
-        PayStation-এর নিরাপদ পাতায় যাবেন
-      </p>
+
+      {current.gateway ? (
+        <div className="pay-plans acc-method" role="radiogroup" aria-label="যেভাবে দেবেন">
+          <button type="button" role="radio" aria-checked={method === 'gateway'} onClick={() => { setMethod('gateway'); setErr(''); }}>
+            <b>অনলাইনে</b>
+            <span>সাথে সাথে পুরো মেয়াদ</span>
+          </button>
+          <button type="button" role="radio" aria-checked={method === 'qr'} onClick={() => { setMethod('qr'); setErr(''); }}>
+            <b>বাংলা QR</b>
+            <span>স্ক্যান করে TrxID দিন</span>
+          </button>
+        </div>
+      ) : null}
+
+      {method === 'gateway' ? (
+        <>
+          {err ? <p className="pay-err">{err}</p> : null}
+          <button type="button" className="btn pay-submit" disabled={busy} onClick={pay}>
+            {busy ? 'খোলা হচ্ছে…' : `পরিশোধ করুন · ৳${price}`}
+          </button>
+          <div className="acc-methods" aria-label="যেভাবে দেওয়া যায়">
+            <span>বিকাশ</span>
+            <span>নগদ</span>
+            <span>রকেট</span>
+            <span>উপায়</span>
+            <span>কার্ড</span>
+          </div>
+          <p className="muted small" style={{ textAlign: 'center', margin: '6px 0 0' }}>
+            PayStation-এর নিরাপদ পাতায় যাবেন
+          </p>
+        </>
+      ) : (
+        <form onSubmit={sendQr} className="acc-qr">
+          <PayQr price={price} />
+          <div className="form pay-fields">
+            <label>
+              TrxID
+              <input type="text" autoComplete="off" autoCapitalize="characters" placeholder="যেমন: BHK7X2M9QP" required
+                value={trx} onChange={(e) => setTrx(e.target.value.toUpperCase())} />
+            </label>
+            <label>
+              যে নম্বর থেকে দিয়েছেন
+              <input type="tel" inputMode="numeric" placeholder="01XXXXXXXXX" required
+                value={from} onChange={(e) => setFrom(e.target.value)} />
+            </label>
+          </div>
+          {err ? <p className="pay-err">{err}</p> : null}
+          <button type="submit" className="btn pay-submit" disabled={busy}>
+            {busy ? 'জমা হচ্ছে…' : 'জমা দিন — প্ল্যান চালু করুন'}
+          </button>
+        </form>
+      )}
     </div>
   );
 }
