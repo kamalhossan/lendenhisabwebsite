@@ -23,16 +23,22 @@ export function supa() {
 const fnUrl = () => `${URL}/functions/v1/web-checkout`;
 
 async function call(method, body, token) {
-  const res = await fetch(method === 'GET' ? `${fnUrl()}?me=1` : fnUrl(), {
-    method,
-    headers: {
-      apikey: KEY,
-      'Content-Type': 'application/json',
-      ...(token ? { Authorization: `Bearer ${token}` } : {}),
-    },
-    body: method === 'GET' ? undefined : JSON.stringify(body),
-  });
-  return res.json().catch(() => ({ ok: false, error: 'server' }));
+  // Edge Function ডিপ্লয় না হলে বা নেট না থাকলে fetch নিজেই ভেঙে পড়ে (CORS) — তখনও পাতা যেন
+  // "লোড হচ্ছে…"-তে আটকে না থাকে, ভুল হিসেবে ফেরত দেওয়া।
+  try {
+    const res = await fetch(method === 'GET' ? `${fnUrl()}?me=1` : fnUrl(), {
+      method,
+      headers: {
+        apikey: KEY,
+        'Content-Type': 'application/json',
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+      },
+      body: method === 'GET' ? undefined : JSON.stringify(body),
+    });
+    return await res.json().catch(() => ({ ok: false, error: 'server' }));
+  } catch {
+    return { ok: false, error: 'network' };
+  }
 }
 
 /** নাম, দোকান, প্ল্যান, শেষ কেনা */

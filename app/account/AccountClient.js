@@ -33,7 +33,10 @@ export default function AccountClient({ durations, limits = DEFAULT_SITE.limits 
 
   useEffect(() => {
     if (!client) return setSession(null);
-    client.auth.getSession().then(({ data }) => setSession(data.session ?? null));
+    client.auth
+      .getSession()
+      .then(({ data }) => setSession(data.session ?? null))
+      .catch(() => setSession(null));
     const { data } = client.auth.onAuthStateChange((_e, s) => setSession(s ?? null));
     return () => data.subscription.unsubscribe();
   }, [client]);
@@ -65,8 +68,14 @@ export default function AccountClient({ durations, limits = DEFAULT_SITE.limits 
 
   return (
     <Shell>
-      {accErr ? <p className="pay-err">{accErr}</p> : null}
-      {!acc ? (
+      {accErr ? (
+        <div style={{ textAlign: 'center' }}>
+          <p className="pay-err">{accErr}</p>
+          <button type="button" className="acc-logout" onClick={() => client.auth.signOut()}>
+            লগআউট
+          </button>
+        </div>
+      ) : !acc ? (
         <p className="muted" style={{ textAlign: 'center' }}>লোড হচ্ছে…</p>
       ) : (
         <>
