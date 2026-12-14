@@ -169,6 +169,8 @@ section.alt .faq details { background: var(--bg); }
 /* ফুটার */
 footer { padding: 32px 0 48px; color: var(--muted); font-size: 14px; }
 footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; align-items: center; }
+footer .foot-brand { display: flex; flex-direction: column; gap: 2px; }
+footer .foot-owner { font-size: 13px; }
 footer nav { display: flex; gap: 18px; flex-wrap: wrap; }
 footer nav a { color: var(--muted); font-weight: 600; }
 

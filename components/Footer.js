@@ -5,7 +5,13 @@ export default function Footer() {
   return (
     <footer>
       <div className="wrap">
-        <span>© ২০২৬ লেনদেন হিসাব</span>
+        {/* প্রতিষ্ঠানের নাম — ট্রেড লাইসেন্সের নামের সাথে মিল রাখতে (PayStation-এর শর্ত, ১৪ ডিসেম্বর ২০২৬) */}
+        <div className="foot-brand">
+          <span>© ২০২৬ লেনদেন হিসাব</span>
+          <span className="foot-owner">
+            হোসেন ল্যাবস (Hossan Labs)-এর একটি প্রোডাক্ট
+          </span>
+        </div>
         <nav aria-label="ফুটার">
           <Link href="/plans/">প্ল্যান</Link>
           <Link href="/privacy/">গোপনীয়তা নীতি</Link>
