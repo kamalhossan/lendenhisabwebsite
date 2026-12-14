@@ -39,11 +39,20 @@ export default function PaidClient() {
         {state.status === 'paid' ? (
           <>
             <div className="pay-done-ic" aria-hidden="true">✓</div>
-            <h2>প্ল্যান চালু হয়েছে</h2>
-            <p>
-              {PLAN_NAME[o?.plan] ?? 'প্ল্যান'} · {bn(o?.months ?? '')} মাস — মেয়াদ {dhakaDate(o?.plan_until)} পর্যন্ত।
-              অ্যাপটা একবার বন্ধ করে আবার খুলুন।
-            </p>
+            {o?.kind === 'sms' ? (
+              <>
+                <h2>SMS যোগ হয়েছে</h2>
+                <p>{bn(o?.sms_qty ?? '')}টা SMS আপনার ব্যালেন্সে যোগ হয়েছে। অ্যাপের আদায় বার্তা থেকে পাঠাতে পারবেন।</p>
+              </>
+            ) : (
+              <>
+                <h2>প্ল্যান চালু হয়েছে</h2>
+                <p>
+                  {PLAN_NAME[o?.plan] ?? 'প্ল্যান'} · {bn(o?.months ?? '')} মাস — মেয়াদ {dhakaDate(o?.plan_until)} পর্যন্ত।
+                  অ্যাপটা একবার বন্ধ করে আবার খুলুন।
+                </p>
+              </>
+            )}
             <p className="small muted">
               রসিদ: {state.inv} · ৳{bn(o?.amount ?? '')}
               {o?.method ? ` · ${o.method}` : ''}

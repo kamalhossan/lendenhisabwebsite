@@ -75,3 +75,4 @@ next.config.mjs          trailingSlash: true (পুরোনো /privacy/ ঠ�
 - **Play Store-এর ছোট লিংক (`next.config.mjs` › redirects, ১৪ ডিসেম্বর ২০২৬):** `/app` = WhatsApp মেসেজ (utm_source=whatsapp), `/fb` = ফেসবুক পেজ, `/yt` = ইউটিউবের প্রোমোশন/বিজ্ঞাপন — Play Console-এ install কোথা থেকে এল আলাদা দেখা যায়। নতুন জায়গায় প্রচার করলে নতুন ছোট লিংক যোগ করা, `/app` নয় (নইলে WhatsApp-এ গোনা হয়)।
 
 - **ফুটারে প্রতিষ্ঠানের নাম (১৪ ডিসেম্বর ২০২৬, PayStation-এর শর্ত):** "হোসেন ল্যাবস (Hossan Labs)-এর একটি প্রোডাক্ট" (`components/Footer.js` › `.foot-owner`) — ট্রেড লাইসেন্সের নাম হোসেন ল্যাবস; সরানো নয়, নাম বদলালে লাইসেন্সের সাথে মিলিয়ে।
+- **SMS কেনা (১৪ ডিসেম্বর ২০২৬, মালিকের সিদ্ধান্ত):** `/account`-এ "SMS কিনুন" (`BuySms` in `AccountClient.js`; ব্যালেন্স, প্যাকের চিপ, PayStation) — `createSmsOrder` → `web-checkout` (`kind: 'sms'`); প্যাক আর ব্যালেন্স `web_account` থেকে (অ্যাপের `patch-sms.sql`; না চললে অংশটা দেখায় না)। ফেরার পাতায় "SMS যোগ হয়েছে"। বাংলা QR-এ SMS নয়।

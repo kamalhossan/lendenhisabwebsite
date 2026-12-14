@@ -45,6 +45,8 @@ async function call(method, body, token) {
 export const loadAccount = (token) => call('GET', null, token);
 /** PayStation-এর পাতার ঠিকানা */
 export const createOrder = (token, plan, months) => call('POST', { action: 'create', plan, months }, token);
+/** SMS প্যাক কেনা (PayStation) — দাম সার্ভারে sms_packs থেকে (অ্যাপ প্রজেক্টের patch-sms.sql) */
+export const createSmsOrder = (token, qty) => call('POST', { action: 'create', kind: 'sms', qty }, token);
 /** বাংলা QR-এ দেওয়া টাকার TrxID জমা — পেমেন্ট লিংকের মতো সাথে সাথে ৩ দিনের সাময়িক প্ল্যান */
 export const submitQr = (token, plan, months, trx, from) =>
   call('POST', { action: 'qr', plan, months, trx, from }, token);

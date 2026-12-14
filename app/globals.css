@@ -355,3 +355,6 @@ body { padding-bottom: 76px; }
   .nav-links .nav-acc { width: 40px; padding: 0; justify-content: center; }
   .nav-links .nav-acc span { display: none; }
 }
+
+/* SMS কেনা (১৪ ডিসেম্বর ২০২৬) */
+.acc-sms-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }

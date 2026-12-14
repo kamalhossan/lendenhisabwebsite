@@ -6,7 +6,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import GoogleOneTap, { PENDING_KEY } from '@/components/GoogleOneTap';
 import { DEFAULT_MONTHS, DEFAULT_SITE, bn, planSubLine } from '../plans/plans-data';
-import { GOOGLE_CLIENT_ID, createOrder, loadAccount, submitQr, supa } from './supa';
+import { GOOGLE_CLIENT_ID, createOrder, createSmsOrder, loadAccount, submitQr, supa } from './supa';
 import PayQr from '../plans/PayQr';
 
 const PLAN_NAME = { pro: 'পেইড', plus: 'পেইড প্লাস', free: 'ফ্রি' };
@@ -148,6 +148,9 @@ export default function AccountClient({ durations, limits = DEFAULT_SITE.limits 
               </p>
             </div>
           )}
+          {acc.owner && Array.isArray(acc.sms_packs) ? (
+            <BuySms token={session.access_token} acc={acc} />
+          ) : null}
           <Orders orders={acc.orders ?? []} />
           <button type="button" className="acc-logout" onClick={() => client.auth.signOut()}>
             লগআউট
@@ -337,6 +340,57 @@ function BuyPlan({ token, durations, limits, current, onDone }) {
           </button>
         </form>
       )}
+    </div>
+  );
+}
+
+/**
+ * SMS কেনা (১৪ ডিসেম্বর ২০২৬, মালিকের সিদ্ধান্ত): অ্যাপ থেকে ক্রেতাকে SMS যায় এই ব্যালেন্স থেকে।
+ * শুধু PayStation (সাথে সাথে যোগ হয়); বাংলা QR-এ SMS নয় (হাতে অনুমোদন লাগত)।
+ */
+function BuySms({ token, acc }) {
+  const packs = acc.sms_packs;
+  const [qty, setQty] = useState(packs[1]?.qty ?? packs[0]?.qty);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  const pack = packs.find((p) => p.qty === qty) ?? packs[0];
+
+  async function pay() {
+    setBusy(true);
+    setErr('');
+    const r = await createSmsOrder(token, qty);
+    if (r?.ok && r.url) {
+      window.location.href = r.url;
+      return;
+    }
+    setErr(ERRORS[r?.error] ?? 'এখন হচ্ছে না। একটু পরে আবার চেষ্টা করুন।');
+    setBusy(false);
+  }
+
+  return (
+    <div className="lg-card">
+      <div className="acc-sms-head">
+        <b>SMS কিনুন</b>
+        <span className="acc-tag ok">ব্যালেন্স: {bn(acc.sms_balance ?? 0)}টা</span>
+      </div>
+      <p className="muted small" style={{ margin: '4px 0 10px' }}>
+        অ্যাপের আদায় বার্তা থেকে ক্রেতার ফোনে সরাসরি SMS যাবে। বাংলায় ৭০ অক্ষরে ১টা SMS।
+      </p>
+      <div className="dur" role="radiogroup" aria-label="SMS প্যাক">
+        {packs.map((p) => (
+          <button key={p.qty} type="button" role="radio" aria-checked={p.qty === qty} onClick={() => setQty(p.qty)}>
+            {bn(p.qty)}টা · ৳{bn(p.price)}
+          </button>
+        ))}
+      </div>
+      {acc.gateway ? (
+        <button type="button" className="btn pay-submit" disabled={busy || !pack} onClick={pay}>
+          {busy ? 'অপেক্ষা করুন…' : `৳${bn(pack?.price ?? 0)} দিয়ে কিনুন`}
+        </button>
+      ) : (
+        <p className="muted small" style={{ margin: 0 }}>অনলাইনে টাকা দেওয়া শিগগির চালু হবে।</p>
+      )}
+      {err ? <p className="pay-err">{err}</p> : null}
     </div>
   );
 }
