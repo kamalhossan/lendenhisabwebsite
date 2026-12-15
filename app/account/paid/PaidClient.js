@@ -6,22 +6,26 @@ import { dhakaDate } from '../AccountClient';
 
 const PLAN_NAME = { pro: 'পেইড', plus: 'পেইড প্লাস' };
 
-/** PayStation থেকে ফিরে: ৩ সেকেন্ড পরপর ৫ বার পর্যন্ত যাচাই (টাকা পৌঁছাতে একটু সময় লাগতে পারে) */
+/** PayStation থেকে ফিরে: ৩ সেকেন্ড পরপর ১০ বার পর্যন্ত যাচাই (টাকা পৌঁছাতে একটু সময় লাগতে পারে) */
 export default function PaidClient() {
   const [state, setState] = useState({ status: 'checking' });
+
+  // বোতাম চাপলে আবার শুরু থেকে যাচাই
+  const [round, setRound] = useState(0);
 
   useEffect(() => {
     const inv = new URLSearchParams(window.location.search).get('inv') ?? '';
     let tries = 0;
     let timer;
     let alive = true;
+    setState({ status: 'checking' });
     const run = async () => {
       const r = await checkOrder(inv);
       if (!alive) return;
       if (!r?.ok) return setState({ status: 'unknown' });
-      if (r.status === 'pending' && ++tries < 5) {
+      if (r.status === 'pending' && ++tries < 10) {
         timer = setTimeout(run, 3000);
-        return setState({ status: 'checking' });
+        return;
       }
       setState({ status: r.status, order: r.order, inv });
     };
@@ -30,7 +34,7 @@ export default function PaidClient() {
       alive = false;
       clearTimeout(timer);
     };
-  }, []);
+  }, [round]);
 
   const o = state.order;
   return (
@@ -67,8 +71,11 @@ export default function PaidClient() {
           <>
             <h2>এখনো নিশ্চিত হয়নি</h2>
             <p className="muted">
-              টাকা কেটে থাকলে কয়েক মিনিটের মধ্যে নিজে থেকে চালু হবে। না হলে WhatsApp-এ রসিদ নম্বরসহ জানান: {state.inv}
+              টাকা কেটে থাকলে একটু পরে "আবার যাচাই করুন" চাপুন। তবু না হলে WhatsApp-এ রসিদ নম্বরসহ জানান: {state.inv}
             </p>
+            <button className="btn" type="button" onClick={() => setRound((n) => n + 1)} style={{ marginTop: 8 }}>
+              আবার যাচাই করুন
+            </button>
           </>
         ) : (
           <>
