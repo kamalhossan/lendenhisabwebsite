@@ -10,7 +10,7 @@ export default function Page() {
 <div className="wrap doc">
       
       <h1>গোপনীয়তা নীতি</h1>
-      <div className="muted">সর্বশেষ হালনাগাদ: ২৯ নভেম্বর ২০২৬ · <a href="#english">English below</a></div>
+      <div className="muted">সর্বশেষ হালনাগাদ: ১৯ ডিসেম্বর ২০২৬ · <a href="#english">English below</a></div>
 
       <div className="card" style={{ marginTop: '16px' }}>
         <p>
@@ -38,7 +38,13 @@ export default function Page() {
             লিখেছেন।
           </li>
           <li>
-            <b>প্ল্যান:</b> আপনার প্ল্যান (ফ্রি/ট্রায়াল/পেইড), ট্রায়ালের তারিখ ও মেয়াদ।
+            <b>প্ল্যান ও কেনাকাটা:</b> আপনার প্ল্যান (ফ্রি/ট্রায়াল/পেইড), ট্রায়ালের তারিখ ও মেয়াদ; প্ল্যান বা SMS কিনলে
+            অর্ডারের রেকর্ড (কী কিনেছেন, টাকার অঙ্ক, ইনভয়েস নম্বর, সময় ও অবস্থা)। টাকা নেয় পেমেন্ট গেটওয়ে PayStation;
+            আপনার কার্ড, বিকাশ বা নগদের নম্বর, পিন বা পাসওয়ার্ড আমরা দেখি না, রাখিও না।
+          </li>
+          <li>
+            <b>অ্যাপ থেকে SMS:</b> অ্যাপ থেকে ক্রেতাকে SMS পাঠালে ক্রেতার নম্বর ও SMS-এর লেখা আমাদের SMS সেবাদাতার
+            কাছে যায়; কাকে কখন SMS গেছে তার তালিকা ৯০ দিন থাকে।
           </li>
           <li>
             <b>নোটিফিকেশন:</b> ঘোষণা পাঠানোর জন্য ফোনের পুশ টোকেন (সেটিংস থেকে বন্ধ করা যায়)।
@@ -56,8 +62,8 @@ export default function Page() {
           </li>
         </ul>
         <p>
-          আমরা লোকেশন, IMEI বা সিম নম্বর নিই না; ছবি ও ফাইল শুধু আপনি নিজে যোগ করলেই রাখা হয়। বিজ্ঞাপন নেই,
-          বিজ্ঞাপনের জন্য কোনো ট্র্যাকিং নেই।
+          আমরা লোকেশন, IMEI বা সিম নম্বর নিই না; ছবি ও ফাইল শুধু আপনি নিজে যোগ করলেই রাখা হয়। অ্যাপে কোনো
+          বিজ্ঞাপন দেখানো হয় না।
         </p>
 
         <h2>কোথায় থাকে</h2>
@@ -82,7 +88,11 @@ export default function Page() {
             অ্যাপ নির্মাতা সহায়তার জন্য শুধু অ্যাকাউন্টের তথ্য (ইমেইল, নাম, মোবাইল) ও শেষ সিংকের সময় দেখেন; ক্রেতার নাম বা
             টাকার অঙ্ক দেখার ব্যবস্থা রাখা হয়নি।
           </li>
-          <li>আমরা কারো তথ্য বিক্রি করি না, বিজ্ঞাপনদাতাকে দিই না।</li>
+          <li>আমরা কারো তথ্য বিক্রি করি না। আপনার হিসাব, ক্রেতার নাম, নম্বর বা টাকার অঙ্ক কোনো বিজ্ঞাপনদাতাকে দিই না।</li>
+          <li>
+            বিজ্ঞাপন কতটা কাজ করছে বোঝার জন্য অ্যাপে Meta (Facebook) SDK আছে: অ্যাপ ইনস্টল ও খোলার খবর, ফোনের মডেল ও
+            বিজ্ঞাপন আইডি (Advertising ID) Meta-কে যায়। ফোনের সেটিংস › Google › বিজ্ঞাপন থেকে বিজ্ঞাপন আইডি মুছে বা বন্ধ করে দিতে পারেন।
+          </li>
           <li>
             ক্রেতাকে মেসেজ যায় আপনার নিজের WhatsApp, Messenger বা SMS অ্যাপ দিয়ে, আপনি পাঠালে তবেই।
           </li>
@@ -119,7 +129,7 @@ export default function Page() {
 
       <div className="card" style={{ marginTop: '24px' }} id="english" lang="en">
         <h1 style={{ fontFamily: 'system-ui,sans-serif' }}>Privacy Policy</h1>
-        <div className="muted">Last updated: 29 November 2026</div>
+        <div className="muted">Last updated: 19 December 2026</div>
         <p>
           Lenden Hisab is a credit ledger app for shopkeepers. This page explains what the app stores, where, why,
           and how you can delete it.
@@ -143,7 +153,15 @@ export default function Page() {
             <b>Staff:</b> names and usernames of staff the owner adds (or the Google email of an invitation), and who
             wrote each entry.
           </li>
-          <li><b>Plan:</b> your plan (free, trial or paid) and trial dates.</li>
+          <li>
+            <b>Plan and purchases:</b> your plan (free, trial or paid) and trial dates; if you buy a plan or SMS, the
+            order record (what you bought, amount, invoice number, time and status). Payments are taken by the PayStation
+            payment gateway; we never see or store your card, bKash or Nagad number, PIN or password.
+          </li>
+          <li>
+            <b>SMS from the app:</b> when you send an SMS to a customer from the app, the customer's number and the SMS
+            text go to our SMS provider; a list of who was sent an SMS and when is kept for 90 days.
+          </li>
           <li><b>Notifications:</b> a push token to send announcements (can be turned off in Settings).</li>
           <li><b>Usage time:</b> when the app last synced and the app version (for support and troubleshooting).</li>
           <li>
@@ -155,7 +173,7 @@ export default function Page() {
             phone model, Android version and app version. You see all of it before sending.
           </li>
         </ul>
-        <p>We do not collect location, IMEI or SIM numbers; photos and files are stored only when you add them yourself. There are no ads and no ad tracking.</p>
+        <p>We do not collect location, IMEI or SIM numbers; photos and files are stored only when you add them yourself. The app shows no ads.</p>
         <h2>Where it is stored</h2>
         <p>
           Records are stored on your phone first and the app works offline. If you create an account and turn on
@@ -167,7 +185,10 @@ export default function Page() {
         <p>
           Only to run the app: showing records, sync, reminders, staff features and support. Your shop's records are
           visible only to you and the staff you add. The developer sees only account details (email, name, mobile)
-          and the last sync time for support, not customer names or amounts. We never sell data or share it with advertisers.
+          and the last sync time for support, not customer names or amounts. We never sell data, and your records, customer names,
+          numbers or amounts are never shared with advertisers. To measure our ads, the app includes the Meta (Facebook) SDK, which sends
+          app install and open events, device model and the Advertising ID to Meta; you can reset or delete the Advertising ID in your
+          phone's Settings › Google › Ads.
           Messages to customers are sent through your own WhatsApp, Messenger or SMS app, only when you send them.
         </p>
         <h2>Deletion and control</h2>

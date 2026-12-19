@@ -80,3 +80,5 @@ next.config.mjs          trailingSlash: true (পুরোনো /privacy/ ঠ�
 
 - **ফুটারে প্রতিষ্ঠানের নাম (১৪ ডিসেম্বর ২০২৬, PayStation-এর শর্ত):** "হোসেন ল্যাবস (Hossan Labs)-এর একটি প্রোডাক্ট" (`components/Footer.js` › `.foot-owner`) — ট্রেড লাইসেন্সের নাম হোসেন ল্যাবস; সরানো নয়, নাম বদলালে লাইসেন্সের সাথে মিলিয়ে।
 - **SMS কেনা (১৪ ডিসেম্বর ২০২৬, মালিকের সিদ্ধান্ত):** `/account`-এ "SMS কিনুন" (`BuySms` in `AccountClient.js`; ব্যালেন্স, প্যাকের চিপ, PayStation) — `createSmsOrder` → `web-checkout` (`kind: 'sms'`); প্যাক আর ব্যালেন্স `web_account` থেকে (অ্যাপের `patch-sms.sql`; না চললে অংশটা দেখায় না)। ফেরার পাতায় "SMS যোগ হয়েছে"। বাংলা QR-এ SMS নয়।
+
+- ১৯ ডিসেম্বর ২০২৬: গোপনীয়তা নীতি — "প্ল্যান ও কেনাকাটা" (অর্ডারের রেকর্ড, টাকা নেয় PayStation, কার্ড/বিকাশ/নগদের তথ্য রাখা হয় না), "অ্যাপ থেকে SMS" (নম্বর ও লেখা SMS সেবাদাতার কাছে, তালিকা ৯০ দিন), Meta (Facebook) SDK (ইনস্টল/খোলার খবর, মডেল, Advertising ID); "বিজ্ঞাপনের জন্য ট্র্যাকিং নেই" বাদ। অ্যাপের store/privacy/index.html-এও একই (অ্যাপ ব্রাঞ্চ feature/in-app-pay)।
