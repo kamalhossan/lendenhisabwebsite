@@ -1,6 +1,7 @@
 import { loadLedger } from './ledger';
-import { bn, payLabel, prettyPhone, taka, updatedWhen } from './format';
+import { bn, payLabel, payMethodKeys, prettyPhone, taka, updatedWhen } from './format';
 import { CopyButton, EntryList } from './LedgerClient';
+import { ClaimList, PayClaimForm } from './PayClaim';
 
 /**
  * ক্রেতার হিসাবের পাতা — lendenhisab.com/h/<কোড> (৩ ডিসেম্বর ২০২৬, ক্যানভাস v4 বোর্ড ৪৬–৪৭)।
@@ -90,6 +91,17 @@ export default async function LedgerPage({ params }) {
           <CopyButton value={ledger.pay_number} />
         </div>
       ) : null}
+
+      {/* টাকা পাঠিয়ে দোকানদারকে জানানো (§৬১) — শুধু দোকানের বিকাশ/নগদ নম্বর থাকলে */}
+      {ledger.pay_number && pay ? (
+        <PayClaimForm
+          token={token}
+          methods={payMethodKeys(ledger.pay_methods)}
+          due={balance}
+          shopName={ledger.shop_name}
+        />
+      ) : null}
+      <ClaimList claims={ledger.claims} />
 
       <div className="lg-head">
         <b>সব লেনদেন ({bn(ledger.entries.length)})</b>

@@ -67,6 +67,19 @@ export function updatedWhen(iso) {
 
 const PAY_LABELS = { bkash: 'বিকাশ', nagad: 'নগদ', rocket: 'রকেট' };
 
+/** "bkash,nagad" → ['bkash','nagad'] (চেনা মাধ্যমগুলোই) */
+export function payMethodKeys(methods) {
+  return String(methods ?? '')
+    .split(',')
+    .map((m) => m.trim())
+    .filter((m) => PAY_LABELS[m]);
+}
+
+/** 'bkash' → 'বিকাশ'; অচেনা হলে 'মোবাইল ব্যাংকিং' */
+export function payName(key) {
+  return PAY_LABELS[key] ?? 'মোবাইল ব্যাংকিং';
+}
+
 /** "bkash,nagad" → "বিকাশ/নগদ" */
 export function payLabel(methods) {
   return String(methods ?? '')

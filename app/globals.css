@@ -358,3 +358,25 @@ body { padding-bottom: 76px; }
 
 /* SMS কেনা (১৪ ডিসেম্বর ২০২৬) */
 .acc-sms-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+/* "টাকা পাঠিয়েছি" (২০ ডিসেম্বর ২০২৬, হিসাবের পাতা) */
+.lg-claim-btn { display: flex; align-items: center; justify-content: center; width: 100%; min-height: 48px; border: 0; border-radius: 14px; background: var(--green); color: #fff; font: inherit; font-weight: 700; font-size: 15.5px; cursor: pointer; padding: 0 14px; }
+.lg-claim-btn:disabled { opacity: 0.6; }
+.lg-claim-form { display: flex; flex-direction: column; gap: 10px; }
+.lg-claim-form > b { font-size: 16px; }
+.lg-field { display: flex; flex-direction: column; gap: 4px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.lg-field input { font: inherit; font-size: 17px; color: var(--text); min-height: 46px; padding: 0 12px; border: 1.5px solid var(--line); border-radius: 12px; background: #fff; letter-spacing: 0.3px; }
+.lg-field input:focus { outline: none; border-color: var(--green); }
+.lg-seg { display: flex; gap: 6px; }
+.lg-seg button { flex: 1; min-height: 40px; border-radius: 10px; border: 1.5px solid var(--line); background: #fff; font: inherit; font-weight: 700; font-size: 14px; color: var(--muted); cursor: pointer; }
+.lg-seg button.on { border-color: var(--green); background: var(--tint); color: var(--green); }
+.lg-err { color: var(--red); font-size: 14px; font-weight: 600; }
+.lg-claim-actions { display: flex; gap: 8px; }
+.lg-claim-actions .lg-claim-btn { flex: 1; }
+.lg-claim-actions .lg-chip { min-height: 48px; border-radius: 14px; }
+.lg-claim-done { display: flex; flex-direction: column; gap: 2px; text-align: center; border-color: var(--green); background: var(--tint); }
+.lg-claim-done b { color: var(--green); font-size: 16px; }
+.lg-claim { align-items: center; }
+.lg-badge { font-size: 12.5px; font-weight: 700; padding: 4px 10px; border-radius: 999px; white-space: nowrap; flex: none; }
+.lg-badge.wait { background: #fff4db; color: #9a6400; }
+.lg-badge.no { background: var(--red-tint); color: var(--red); }
