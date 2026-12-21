@@ -93,3 +93,5 @@ npm run build     # ডিপ্লয়ের আগে একবার চা
 - অ্যাপের একই অ্যাকাউন্টে লগইন (Google এক চাপে বা ইমেইল) → প্ল্যান দেখা, PayStation দিয়ে প্ল্যান কেনা/মেয়াদ বাড়ানো (টাকা দিলেই চালু), কেনার ইতিহাস। হোম/প্ল্যান পাতায় লগইন না থাকলে Google-এর One Tap পপআপ।
 - Vercel env: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_GOOGLE_CLIENT_ID`। Google Cloud › ওয়েব ক্লায়েন্ট › Authorized JavaScript origins-এ সাইটের দুই ঠিকানা।
 - সার্ভার: অ্যাপ প্রজেক্টের `supabase/patch-web-checkout.sql` + Edge Function `web-checkout` (secrets `PAYSTATION_MERCHANT_ID`, `PAYSTATION_PASSWORD`, ঐচ্ছিক `PAYSTATION_BASE`)।
+
+- **প্ল্যানের সুবিধা** (লাভ, স্টেটমেন্ট PDF, ব্যাকআপ PDF, অটো ব্যাকআপ) কোন প্ল্যানে তা `site.features` থেকে; সার্ভার না পাঠালে `DEFAULT_SITE.features`।

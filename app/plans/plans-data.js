@@ -27,6 +27,12 @@ export const DEFAULT_SITE = {
     pro: { customers: null, shops: 1, staff: 1, products: null, photoEntries: null },
     plus: { customers: null, shops: 2, staff: 2, products: null, photoEntries: null },
   },
+  // কোন সুবিধা কোন প্ল্যানে খোলা (২১ ডিসেম্বর ২০২৬) — অ্যাপের src/plan/features.ts-এর ডিফল্টের সাথে একই
+  features: {
+    free: { profit: true, statementPdf: false, backupPdf: false, autoBackup: false },
+    pro: { profit: true, statementPdf: true, backupPdf: true, autoBackup: false },
+    plus: { profit: true, statementPdf: true, backupPdf: true, autoBackup: true },
+  },
 };
 
 /** এক প্ল্যান, এক মেয়াদের দাম (টাকা, সংখ্যা) — পেমেন্ট জমাতেও এটাই (সার্ভারে) */
@@ -89,9 +95,21 @@ export function customPlan(site = DEFAULT_SITE) {
   };
 }
 
+/** প্ল্যান-অনুযায়ী বদলানো সুবিধার সারি: `have` প্ল্যানে আছে, কিন্তু নিচের প্ল্যানে (`below`) নেই, শুধু সেগুলো */
+export function switchLines(have, below = {}) {
+  const added = (k) => have[k] && !below[k];
+  const pdf = [added('statementPdf') && 'স্টেটমেন্ট', added('backupPdf') && 'ব্যাকআপ'].filter(Boolean).join(' ও ');
+  return [
+    added('profit') && 'আয়, খরচ ও আনুমানিক লাভ',
+    pdf && `${pdf} PDF, যতবার ইচ্ছা`,
+    added('autoBackup') && 'অটো ব্যাকআপ, গুগল ড্রাইভেও থাকে',
+  ].filter(Boolean);
+}
+
 /** তিন কার্ডের সুবিধার তালিকা — সংখ্যা অ্যাডমিনের "প্ল্যানের সীমা" থেকে */
 export function planFeatures(site = DEFAULT_SITE) {
   const { free, pro, plus } = site.limits;
+  const f = site.features;
   const freeList = [
     `${cap(free.customers, ' জন')} পর্যন্ত ক্রেতা ও সরবরাহকারী`,
     `${cap(free.shops, 'টি')} দোকান`,
@@ -99,14 +117,15 @@ export function planFeatures(site = DEFAULT_SITE) {
     'দিনের হিসাব, মাল কেনা, কাজের খাতা',
     free.products === null ? 'স্টকে যত খুশি পণ্য' : `স্টকে ${bn(free.products)}টি পণ্য`,
     free.photoEntries === null ? 'এন্ট্রিতে ছবি' : `মাসে ${bn(free.photoEntries)}টি এন্ট্রিতে ছবি`,
-    'সিংক, আর যতবার ইচ্ছা PDF ব্যাকআপ',
+    ...switchLines(f.free),
+    'ইন্টারনেট ছাড়া চলে, নেট এলে সিংক',
   ];
   const paidList = [
     `${cap(pro.customers, ' জন')} ক্রেতা ও সরবরাহকারী`,
     `${cap(pro.shops, 'টি')} দোকান`,
     // পেইডে কর্মচারী ০ হলে সারিটাই নেই
     ...(pro.staff === 0 ? [] : [`${cap(pro.staff, ' জন')} কর্মচারী, আলাদা লগইন`]),
-    'অটো ব্যাকআপ, গুগল ড্রাইভেও থাকে',
+    ...switchLines(f.pro, f.free),
     'এন্ট্রিতে একাধিক ছবি ও ফাইল',
     'হিসাবের লিংকে ক্রেতা ছবি/ফাইলও দেখেন',
     'ভুল করে মোছা তথ্য ৩০ দিনের মধ্যে ফেরত',
@@ -115,6 +134,7 @@ export function planFeatures(site = DEFAULT_SITE) {
   const plusList = [
     `${cap(plus.shops, 'টি')} দোকান`,
     `${cap(plus.staff, ' জন')} কর্মচারী, সব দোকান মিলিয়ে`,
+    ...switchLines(f.plus, f.pro),
     'কর্মচারী কী কী করতে পারবে মালিক ঠিক করেন',
     'কর্মচারীর বাতিলের অনুরোধে মালিকের অনুমোদন',
     'পেইড প্ল্যানের সব সুবিধা',
@@ -125,6 +145,8 @@ export function planFeatures(site = DEFAULT_SITE) {
 /** তুলনা টেবিল: [নাম, ফ্রি, পেইড, পেইড প্লাস] */
 export function compareRows(site = DEFAULT_SITE) {
   const { free, pro, plus } = site.limits;
+  const f = site.features;
+  const has = (name, k) => [name, ...['free', 'pro', 'plus'].map((p) => (f[p][k] ? '✓' : '—'))];
   const row = (name, k, unit) => [name, cap(free[k], unit), cap(pro[k], unit), cap(plus[k], unit)];
   return [
     row('ক্রেতা ও সরবরাহকারী', 'customers', ' জন'),
@@ -138,9 +160,11 @@ export function compareRows(site = DEFAULT_SITE) {
     ['ক্রেতার হিসাবের লিংক', '✓', '✓', '✓'],
     ['হিসাবের লিংকে ছবি/ফাইল', '—', '✓', '✓'],
     ['আদায় বার্তা ও রিমাইন্ডার', '✓', '✓', '✓'],
-    ['প্রতিবেদন ও স্টেটমেন্ট', '✓', '✓', '✓'],
-    ['হাতে PDF ব্যাকআপ', '✓', '✓', '✓'],
-    ['অটো ব্যাকআপ ও গুগল ড্রাইভ', '—', '✓', '✓'],
+    ['প্রতিবেদন ও মাসের হিসাব', '✓', '✓', '✓'],
+    has('আনুমানিক লাভ', 'profit'),
+    has('স্টেটমেন্ট PDF', 'statementPdf'),
+    has('দোকানের ব্যাকআপ PDF', 'backupPdf'),
+    has('অটো ব্যাকআপ ও গুগল ড্রাইভ', 'autoBackup'),
     ['মোছা তথ্য ফেরত (৩০ দিন)', '—', '✓', '✓'],
     ['ইন্টারনেট ছাড়া চলা ও সিংক', '✓', '✓', '✓'],
   ];

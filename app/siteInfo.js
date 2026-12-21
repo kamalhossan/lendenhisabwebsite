@@ -13,10 +13,13 @@ import { DEFAULT_SITE, MONTHS } from './plans/plans-data';
 
 export const SITE_REVALIDATE = 3600;
 
+/** সার্ভারের সুইচের নাম → আমাদের নাম (plan_limits-এর ভেতরে ১/০) */
+const FEATURE_KEYS = { feat_profit: 'profit', feat_statement_pdf: 'statementPdf', feat_backup_pdf: 'backupPdf', feat_auto_backup: 'autoBackup' };
+
 const posInt = (v) => (Number.isInteger(v) && v > 0 ? v : null);
 const capOrNull = (v, d) => (v === null ? null : Number.isInteger(v) && v >= 0 ? v : d);
 
-/** সার্ভারের JSON → { trialDays, prices, limits }; খারাপ ঘরে ডিফল্ট */
+/** সার্ভারের JSON → { trialDays, prices, limits, features }; খারাপ ঘরে ডিফল্ট */
 export function normalizeSite(raw) {
   const out = structuredClone(DEFAULT_SITE);
   if (!raw || typeof raw !== 'object') return out;
@@ -40,6 +43,9 @@ export function normalizeSite(raw) {
     l.staff = 'staff' in src ? capOrNull(src.staff, l.staff) : l.staff;
     l.products = 'products' in src ? capOrNull(src.products, l.products) : l.products;
     l.photoEntries = 'photo_entries' in src ? capOrNull(src.photo_entries, l.photoEntries) : l.photoEntries;
+    for (const [from, to] of Object.entries(FEATURE_KEYS)) {
+      if (src[from] === 0 || src[from] === 1) out.features[plan][to] = src[from] === 1;
+    }
   }
   return out;
 }

@@ -1,5 +1,5 @@
 import GoogleOneTap from '@/components/GoogleOneTap';
-import { bn } from './plans/plans-data';
+import { bn, switchLines } from './plans/plans-data';
 import { loadSiteInfo } from './siteInfo';
 
 /**
@@ -181,8 +181,9 @@ export default async function Page() {
             <li>{bn(free.shops ?? 1)}টি দোকান</li>
             <li>বাকি, জমা, আদায় বার্তা, রিমাইন্ডার</li>
             <li>দিনের হিসাব, মাল কেনা, স্টক, কাজের খাতা</li>
-            <li>প্রতিবেদন ও স্টেটমেন্ট</li>
-            <li>সিংক, আর যতবার ইচ্ছা PDF ব্যাকআপ</li>
+            <li>প্রতিবেদন ও মাসের হিসাব</li>
+            {switchLines(site.features.free).map((x) => <li key={x}>{x}</li>)}
+            <li>ইন্টারনেট ছাড়া চলে, নেট এলে সিংক</li>
           </ul>
           <a className="btn soft" href="#download">ফ্রি শুরু করুন</a>
         </div>
@@ -192,10 +193,10 @@ export default async function Page() {
           <ul>
             <li>যত খুশি ক্রেতা ও সরবরাহকারী</li>
             {pro.staff === 0 ? null : <li>{pro.staff === null ? 'যত খুশি' : `${bn(pro.staff)} জন`} কর্মচারীর আলাদা লগইন</li>}
-            <li>অটো ব্যাকআপ, গুগল ড্রাইভেও থাকে</li>
+            {switchLines(site.features.pro, site.features.free).map((x) => <li key={x}>{x}</li>)}
             <li>এন্ট্রিতে একাধিক ছবি ও ফাইল</li>
             <li>ফ্রি প্ল্যানের সব সুবিধা</li>
-            <li><b>পেইড প্লাসে</b> {plus.shops === null ? 'যত খুশি' : `${bn(plus.shops)}টি`} দোকান ও {plus.staff === null ? 'যত খুশি' : `${bn(plus.staff)} জন`} কর্মচারী (মাসে ৳{bn(site.prices.plus.monthly)} থেকে)</li>
+            <li><b>পেইড প্লাসে</b> {plus.shops === null ? 'যত খুশি' : `${bn(plus.shops)}টি`} দোকান ও {plus.staff === null ? 'যত খুশি' : `${bn(plus.staff)} জন`} কর্মচারী{!site.features.pro.autoBackup && site.features.plus.autoBackup ? ', সাথে অটো ব্যাকআপ' : ''} (মাসে ৳{bn(site.prices.plus.monthly)} থেকে)</li>
           </ul>
           <a className="btn" href="/plans/">প্ল্যান ও দাম দেখুন</a>
         </div>
@@ -215,7 +216,7 @@ export default async function Page() {
         </details>
         <details>
           <summary>ফোন হারালে বা বদলালে কি হিসাব হারাবে?</summary>
-          <p>হারাবে না — হিসাব নিজে থেকে সার্ভারে ব্যাকআপ হয়। নতুন ফোনে একই Google বা ইমেইল অ্যাকাউন্টে ঢুকলেই সব ফিরে আসে। চাইলে দোকানের পুরো ব্যাকআপ PDF করে ফোনেও রাখতে পারেন।</p>
+          <p>হারাবে না — হিসাব নিজে থেকে সার্ভারে ব্যাকআপ হয়। নতুন ফোনে একই Google বা ইমেইল অ্যাকাউন্টে ঢুকলেই সব ফিরে আসে। {site.features.free.backupPdf ? 'চাইলে' : 'পেইড প্ল্যানে'} দোকানের পুরো ব্যাকআপ PDF করে ফোনেও রাখতে পারেন।</p>
         </details>
         <details>
           <summary>ভুল এন্ট্রি দিলে কী করব?</summary>
