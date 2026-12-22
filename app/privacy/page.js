@@ -10,7 +10,7 @@ export default function Page() {
 <div className="wrap doc">
       
       <h1>গোপনীয়তা নীতি</h1>
-      <div className="muted">সর্বশেষ হালনাগাদ: ১৯ ডিসেম্বর ২০২৬ · <a href="#english">English below</a></div>
+      <div className="muted">সর্বশেষ হালনাগাদ: ২৩ ডিসেম্বর ২০২৬ · <a href="#english">English below</a></div>
 
       <div className="card" style={{ marginTop: '16px' }}>
         <p>
@@ -85,12 +85,13 @@ export default function Page() {
           <li>শুধু অ্যাপের কাজের জন্য: হিসাব দেখানো, সিংক, রিমাইন্ডার, কর্মচারী ব্যবস্থা ও সহায়তা।</li>
           <li>আপনার দোকানের হিসাব দেখেন শুধু আপনি ও আপনার যোগ করা কর্মচারীরা।</li>
           <li>
-            অ্যাপ নির্মাতা সহায়তার জন্য শুধু অ্যাকাউন্টের তথ্য (ইমেইল, নাম, মোবাইল) ও শেষ সিংকের সময় দেখেন; ক্রেতার নাম বা
+            অ্যাপ নির্মাতা সহায়তার জন্য শুধু অ্যাকাউন্টের তথ্য (ইমেইল, নাম, মোবাইল, আর দিলে দোকানের ধরন ও ঠিকানা) ও শেষ সিংকের সময় দেখেন; ক্রেতার নাম বা
             টাকার অঙ্ক দেখার ব্যবস্থা রাখা হয়নি।
           </li>
           <li>আমরা কারো তথ্য বিক্রি করি না। আপনার হিসাব, ক্রেতার নাম, নম্বর বা টাকার অঙ্ক কোনো বিজ্ঞাপনদাতাকে দিই না।</li>
           <li>
-            বিজ্ঞাপন কতটা কাজ করছে বোঝার জন্য অ্যাপে Meta (Facebook) SDK আছে: অ্যাপ ইনস্টল ও খোলার খবর, ফোনের মডেল ও
+            বিজ্ঞাপন কতটা কাজ করছে বোঝার জন্য অ্যাপে Meta (Facebook) SDK আছে: অ্যাপ ইনস্টল ও খোলার খবর, আপনি অ্যাপে কোন ধাপে পৌঁছেছেন
+            (সাইনআপ, প্রথম ক্রেতা যোগ, ৫ জন ক্রেতা, ৫০টি এন্ট্রি, প্ল্যানের পাতা দেখা, প্ল্যান বা SMS কেনা ও তার দাম), ফোনের মডেল ও
             বিজ্ঞাপন আইডি (Advertising ID) Meta-কে যায়। ফোনের সেটিংস › Google › বিজ্ঞাপন থেকে বিজ্ঞাপন আইডি মুছে বা বন্ধ করে দিতে পারেন।
           </li>
           <li>
@@ -129,7 +130,7 @@ export default function Page() {
 
       <div className="card" style={{ marginTop: '24px' }} id="english" lang="en">
         <h1 style={{ fontFamily: 'system-ui,sans-serif' }}>Privacy Policy</h1>
-        <div className="muted">Last updated: 19 December 2026</div>
+        <div className="muted">Last updated: 23 December 2026</div>
         <p>
           Lenden Hisab is a credit ledger app for shopkeepers. This page explains what the app stores, where, why,
           and how you can delete it.
@@ -184,10 +185,11 @@ export default function Page() {
         <h2>How it is used and who can see it</h2>
         <p>
           Only to run the app: showing records, sync, reminders, staff features and support. Your shop's records are
-          visible only to you and the staff you add. The developer sees only account details (email, name, mobile)
+          visible only to you and the staff you add. The developer sees only account details (email, name, mobile and, if given, shop type and address)
           and the last sync time for support, not customer names or amounts. We never sell data, and your records, customer names,
           numbers or amounts are never shared with advertisers. To measure our ads, the app includes the Meta (Facebook) SDK, which sends
-          app install and open events, device model and the Advertising ID to Meta; you can reset or delete the Advertising ID in your
+          app install and open events, which step you reached in the app (sign-up, first customer, 5 customers, 50 entries, viewing the plan
+          page, buying a plan or SMS and its price), device model and the Advertising ID to Meta; you can reset or delete the Advertising ID in your
           phone's Settings › Google › Ads.
           Messages to customers are sent through your own WhatsApp, Messenger or SMS app, only when you send them.
         </p>
