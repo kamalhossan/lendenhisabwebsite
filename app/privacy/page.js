@@ -21,7 +21,7 @@ export default function Page() {
         <h2>কী তথ্য রাখা হয়</h2>
         <ul>
           <li>
-            <b>আপনার হিসাব:</b> দোকানের নাম; ক্রেতা ও সরবরাহকারীর নাম, মোবাইল নম্বর, ইমেইল ও নোট (যা আপনি
+            <b>আপনার হিসাব:</b> দোকানের নাম, আর দিলে দোকানের ধরন ও ঠিকানা; ক্রেতা ও সরবরাহকারীর নাম, মোবাইল নম্বর, ইমেইল ও নোট (যা আপনি
             লেখেন); বাকি/জমার এন্ট্রি (টাকার অঙ্ক, তারিখ, নোট, জমার মাধ্যম); পরিশোধের প্রতিশ্রুতি।
           </li>
           <li>
@@ -138,7 +138,7 @@ export default function Page() {
         <h2>What we store</h2>
         <ul>
           <li>
-            <b>Your records:</b> shop name; names, phone numbers, emails and notes of customers and suppliers that you
+            <b>Your records:</b> shop name and, if given, shop type and address; names, phone numbers, emails and notes of customers and suppliers that you
             enter; credit/payment entries (amount, date, note, payment method); payment promises.
           </li>
           <li>
