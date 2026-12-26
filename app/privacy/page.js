@@ -138,7 +138,7 @@ export default function Page() {
         <h2>What we store</h2>
         <ul>
           <li>
-            <b>Your records:</b> shop name and, if given, shop type and address; names, phone numbers, emails and notes of customers and suppliers that you
+            <b>Your records:</b> shop name and, if given, shop type and address; names, phone numbers, emails and notes of customers and suppliers, and, if given, customer birthdays and anniversaries (day and month only), credit limits and labels, that you
             enter; credit/payment entries (amount, date, note, payment method); payment promises.
           </li>
           <li>
