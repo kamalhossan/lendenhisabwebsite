@@ -5,7 +5,7 @@
 
 ## ১. কী এটা
 - Next.js 15 (App Router, JavaScript, Tailwind নেই), Vercel। ডিজাইন `app/globals.css`, সবুজ `#057a55`, Noto Sans Bengali, মোবাইলে এক কলাম। **হালকা রাখা** (লো-এন্ড ফোন, ধীর নেট) — ভারী JS/অ্যানিমেশন নয়; supabase-js আগে না নামানো।
-- পাতা: হোম, `/plans`, `/account` (লগইন + PayStation/বাংলা QR, SMS কেনা), `/pay/[token]`, `/h/[token]` (ক্রেতার হিসাব), `/privacy`, `/delete-account`; ছোট লিংক `/app`, `/fb`, `/yt` (`next.config.mjs` › redirects — নতুন প্রচারে নতুন লিংক)।
+- পাতা: হোম, `/plans`, `/account` (লগইন + PayStation/বাংলা QR, SMS কেনা), `/pay/[token]`, `/h/[token]` (ক্রেতার হিসাব), `/privacy`, `/delete-account`; ছোট লিংক `/app`, `/fb`, `/yt` (তিনটাই Play Store), `/group` (ফেসবুক গ্রুপ), `/page` (ফেসবুক পেজ) (`next.config.mjs` › redirects — নতুন প্রচারে নতুন লিংক)।
 - দাম/ছাড়/ট্রায়াল/সীমা ডেটাবেস থেকে (`app/siteInfo.js`); `plans-data.js`-এর `DEFAULT_SITE` শুধু ফেরত, অ্যাপ/অ্যাডমিনের ডিফল্টের সাথে একই।
 
 ## ২. চালানো ও ডিপ্লয়

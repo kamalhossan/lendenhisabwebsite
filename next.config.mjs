@@ -43,6 +43,18 @@ const nextConfig = {
           "https://play.google.com/store/apps/details?id=com.kamalhossan.lendenhisab&referrer=utm_source%3Dfacebook%26utm_medium%3Dpage",
         permanent: false,
       },
+      {
+        // ব্যবহারকারীদের ফেসবুক গ্রুপ — অ্যাপের সেটিংস ও সাহায্য পাতা থেকে (২৬ ডিসেম্বর ২০২৬)
+        source: "/group",
+        destination: "https://www.facebook.com/groups/1490554413266676",
+        permanent: false,
+      },
+      {
+        // ফেসবুক পেজ (/fb নয়: ওটা Play Store-এ যায়)
+        source: "/page",
+        destination: "https://www.facebook.com/lendenhisab/",
+        permanent: false,
+      },
     ];
   },
 };
