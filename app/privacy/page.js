@@ -1,5 +1,6 @@
 /** গোপনীয়তা নীতি (বাংলা + ইংরেজি) — Play Store-এর Privacy Policy লিংক এই পাতা। */
 export const metadata = {
+  alternates: { canonical: '/privacy/' },
   title: 'গোপনীয়তা নীতি | Privacy Policy',
   description: 'লেনদেন হিসাব অ্যাপের গোপনীয়তা নীতি (Privacy Policy of the Lenden Hisab app).',
 };

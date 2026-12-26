@@ -25,4 +25,5 @@
 - গোপনীয়তা নীতিতে ব্যবসায়িক লজিক বিস্তারিত নয়; অ্যাপের `store/privacy/index.html`-এর সাথে একই।
 - ফুটারে "হোসেন ল্যাবস (Hossan Labs)-এর একটি প্রোডাক্ট" রাখতে হবে (PayStation-এর শর্ত, ট্রেড লাইসেন্সের নাম)।
 - `/h/` ও `/pay/`-এ WhatsApp ভাসমান বোতাম ও Google One Tap নয়; দুটো পাতা `noindex`।
+- SEO: নতুন পাবলিক পাতা হলে `app/sitemap.js`-এ যোগ আর metadata-তে `alternates.canonical` (বিস্তারিত README › SEO)।
 - বাংলা লেখার নিয়ম (`format.js`) অ্যাপের `formatTaka`/`dayPart`-এর সাথে মিলিয়ে। ক্যানভাস "লেনদেন হিসাব — ওয়েবসাইট ডিজাইন" মিলিয়ে রাখা।

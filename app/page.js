@@ -1,6 +1,7 @@
 import GoogleOneTap from '@/components/GoogleOneTap';
 import { bn, switchLines } from './plans/plans-data';
 import { loadSiteInfo } from './siteInfo';
+import { homeJsonLd } from './seo';
 
 /**
  * হোম পাতা: হিরো, সুবিধা, দোকান চালানোর আরও টুল, তিন ধাপ, দাম (সংক্ষেপে → /plans/), সাধারণ প্রশ্ন, ডাউনলোড।
@@ -8,11 +9,14 @@ import { loadSiteInfo } from './siteInfo';
  */
 export const revalidate = 3600;
 
+export const metadata = { alternates: { canonical: '/' } };
+
 export default async function Page() {
   const site = await loadSiteInfo();
   const { free, pro, plus } = site.limits;
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(homeJsonLd) }} />
       {/* Google-এ এক চাপে লগইন (লগইন না থাকলে কোণে ছোট পপআপ) — লগইন হলে /account */}
       <GoogleOneTap />
 

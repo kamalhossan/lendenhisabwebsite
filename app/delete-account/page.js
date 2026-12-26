@@ -1,5 +1,6 @@
 /** অ্যাকাউন্ট ও তথ্য মোছার নিয়ম — Play Data safety ফর্মে এই পাতার লিংক। */
 export const metadata = {
+  alternates: { canonical: '/delete-account/' },
   title: 'অ্যাকাউন্ট মোছা | Delete account',
   description: 'লেনদেন হিসাব অ্যাপের অ্যাকাউন্ট ও সব তথ্য মোছার নিয়ম (How to delete your Lenden Hisab account).',
 };

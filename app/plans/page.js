@@ -17,6 +17,7 @@ export async function generateMetadata() {
   const from = bn(site.prices.pro.monthly);
   return {
     title: "প্ল্যান ও দাম",
+    alternates: { canonical: "/plans/" },
     description: `লেনদেন হিসাবের ফ্রি, পেইড ও পেইড প্লাস প্ল্যান। পেইড মাসে ৳${from} থেকে — যত খুশি ক্রেতা, স্টেটমেন্ট ও ব্যাকআপ PDF; পেইড প্লাসে বেশি দোকান, কর্মচারী ও অটো ব্যাকআপ। বাংলা QR-এ টাকা দিন।`,
     openGraph: {
       title: "প্ল্যান ও দাম — লেনদেন হিসাব",

@@ -2,23 +2,25 @@ import './globals.css';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppFab from '@/components/WhatsAppFab';
+import { SITE_URL } from './seo';
 
-const SITE_URL = 'https://www.lendenhisab.com';
 
 /** সব পাতার সাধারণ মেটা তথ্য; প্রতিটি পাতা নিজের title/description দিয়ে বদলায়। */
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'লেনদেন হিসাব — দোকানের বাকির খাতা, ইন্টারনেট ছাড়াই চলে',
+    default: 'লেনদেন হিসাব (Lenden Hisab) — দোকানের বাকির খাতা অ্যাপ',
     template: '%s — লেনদেন হিসাব',
   },
   description:
-    'লেনদেন হিসাব: বাংলাদেশের দোকানদারদের জন্য সহজ বাকির খাতা অ্যাপ। ক্রেতার পাওনা, সরবরাহকারীর দেনা, WhatsApp-এ হিসাব পাঠানো, রিমাইন্ডার, কর্মচারী — ইন্টারনেট ছাড়াই চলে।',
+    'লেনদেন হিসাব (Lenden Hisab): বাংলাদেশের দোকানদারদের জন্য সহজ বাকির খাতা অ্যাপ। ক্রেতার পাওনা, সরবরাহকারীর দেনা, WhatsApp-এ হিসাব পাঠানো, রিমাইন্ডার, কর্মচারী — ইন্টারনেট ছাড়াই চলে।',
   icons: {
     icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/favicon.png', type: 'image/png' }],
     apple: '/apple-touch-icon.png',
   },
   openGraph: {
+    siteName: 'লেনদেন হিসাব',
+    locale: 'bn_BD',
     title: 'লেনদেন হিসাব — দোকানের বাকির খাতা',
     description: 'ক্রেতার বাকি, সরবরাহকারীর দেনা আর আদায়ের হিসাব এক অ্যাপে। ইন্টারনেট ছাড়াই চলে।',
     images: ['/assets/logo-512.png'], // metadataBase থাকায় পূর্ণ ঠিকানা হয় (Facebook শেয়ারে ছবি দেখায়)

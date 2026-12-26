@@ -13,7 +13,7 @@
 | `/delete-account/` | `app/delete-account/page.js` | অ্যাকাউন্ট ও সব তথ্য মোছার নিয়ম (Play Data safety ফর্মের লিংক) |
 | ভুল ঠিকানা | `app/not-found.js` | "পাতাটি পাওয়া যায়নি" |
 
-বাকি: `app/layout.js` (সব পাতার কাঠামো, মেটা, ফন্ট), `components/Header.js`, `components/Footer.js`, `app/globals.css` (সব ডিজাইন), `public/` (লোগো, favicon, robots.txt), `next.config.mjs` (`trailingSlash` আর নিরাপত্তা হেডার — আগের vercel.json-এর কাজ)।
+বাকি: `app/layout.js` (সব পাতার কাঠামো, মেটা, ফন্ট), `components/Header.js`, `components/Footer.js`, `app/globals.css` (সব ডিজাইন), `public/` (লোগো, favicon), `next.config.mjs` (`trailingSlash` আর নিরাপত্তা হেডার — আগের vercel.json-এর কাজ)।
 
 ডিজাইন: অ্যাপের সবুজ `#057a55`, Noto Sans Bengali, মোবাইলে এক কলাম। হোমের ফোনের ছবি HTML দিয়ে আঁকা। ভারী JS নেই; শুধু `/plans/`-এর মেয়াদ বাছাই আর WhatsApp মেসেজের অংশ ব্রাউজারে চলে।
 
@@ -95,3 +95,9 @@ npm run build     # ডিপ্লয়ের আগে একবার চা
 - সার্ভার: অ্যাপ প্রজেক্টের `supabase/patch-web-checkout.sql` + Edge Function `web-checkout` (secrets `PAYSTATION_MERCHANT_ID`, `PAYSTATION_PASSWORD`, ঐচ্ছিক `PAYSTATION_BASE`)।
 
 - **প্ল্যানের সুবিধা** (লাভ, স্টেটমেন্ট PDF, ব্যাকআপ PDF, অটো ব্যাকআপ) কোন প্ল্যানে তা `site.features` থেকে; সার্ভার না পাঠালে `DEFAULT_SITE.features`।
+
+## SEO (২৬ ডিসেম্বর ২০২৬)
+
+- `app/seo.js` — মূল ঠিকানা (`https://www.lendenhisab.com`) আর হোম পাতার JSON-LD (সাইটের নাম, প্রতিষ্ঠান, অ্যাপ)।
+- `app/sitemap.js` → `/sitemap.xml`; `app/robots.js` → `/robots.txt`। **নতুন পাবলিক পাতা বানালে সাইটম্যাপে যোগ আর পাতার metadata-তে `alternates.canonical`।**
+- `/h/`, `/pay/`, `/account` `noindex` — সাইটম্যাপে নয়, robots-এও আটকানো নয়।
