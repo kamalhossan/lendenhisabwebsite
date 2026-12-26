@@ -182,6 +182,25 @@ footer nav a { color: var(--muted); font-weight: 600; }
 .doc ul { padding-left: 20px; }
 .doc li { margin: 5px 0; }
 
+/* লেখার পাতা (/bakir-khata/ ইত্যাদি, app/guides-data.js) */
+.guide-cta { justify-content: center; margin-top: 20px; }
+.guide { max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.guide h2 { font-size: 22px; line-height: 1.35; margin: 0 0 8px; }
+.guide .card p { color: #3a4056; font-size: 16px; }
+.guide ul, .guide ol { margin: 0; padding-left: 24px; color: #3a4056; }
+.guide ol { list-style: bengali; }
+.guide li { margin: 7px 0; }
+.guide li b { color: var(--text); }
+.guide ul + p, .guide ol + p, .guide p + table, .guide p + .msg { margin-top: 10px; }
+.guide table { width: 100%; border-collapse: collapse; font-size: 15px; }
+.guide th, .guide td { text-align: left; vertical-align: top; padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); }
+.guide th { color: var(--muted); font-size: 14px; }
+.guide tr:last-child td { border-bottom: 0; }
+.msg { background: var(--tint); border-radius: 14px; padding: 12px 14px; margin-top: 10px; }
+.msg-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
+.msg button { font: inherit; font-size: 14px; font-weight: 700; color: var(--green); background: #fff; border: 0; border-radius: 10px; min-height: 40px; padding: 0 14px; cursor: pointer; }
+.guide-more { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 24px; }
+
 /* "দোকান চালানোর আরও টুল": বড় পর্দায় ৪ কলাম (৮টা কার্ড = ২ সারি); ছোট পর্দায় .grid-এর নিয়ম */
 @media (min-width: 1100px) { .grid.four { grid-template-columns: repeat(4, 1fr); } }
 
