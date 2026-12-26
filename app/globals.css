@@ -199,6 +199,11 @@ footer nav a { color: var(--muted); font-weight: 600; }
 .msg { background: var(--tint); border-radius: 14px; padding: 12px 14px; margin-top: 10px; }
 .msg-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 4px; }
 .msg button { font: inherit; font-size: 14px; font-weight: 700; color: var(--green); background: #fff; border: 0; border-radius: 10px; min-height: 40px; padding: 0 14px; cursor: pointer; }
+/* ডেস্কটপ: কার্ড দুই কলামে (হোমের চওড়ায়), পড়ার ক্রম ওপর থেকে নিচে, তারপর ডান কলাম */
+@media (min-width: 900px) {
+  .guide { display: block; max-width: none; columns: 2; column-gap: 16px; }
+  .guide .card { break-inside: avoid; margin-bottom: 16px; padding: 24px 26px; }
+}
 .guide-more { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 24px; }
 
 /* "দোকান চালানোর আরও টুল": বড় পর্দায় ৪ কলাম (৮টা কার্ড = ২ সারি); ছোট পর্দায় .grid-এর নিয়ম */
