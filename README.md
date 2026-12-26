@@ -101,3 +101,4 @@ npm run build     # ডিপ্লয়ের আগে একবার চা
 - `app/seo.js` — মূল ঠিকানা (`https://www.lendenhisab.com`) আর হোম পাতার JSON-LD (সাইটের নাম, প্রতিষ্ঠান, অ্যাপ)।
 - `app/sitemap.js` → `/sitemap.xml`; `app/robots.js` → `/robots.txt`। **নতুন পাবলিক পাতা বানালে সাইটম্যাপে যোগ আর পাতার metadata-তে `alternates.canonical`।**
 - `/h/`, `/pay/`, `/account` `noindex` — সাইটম্যাপে নয়, robots-এও আটকানো নয়।
+- `public/googlef272700efaa3d25a.html` — Google Search Console-এর মালিকানা প্রমাণ; **মুছবেন না**, মুছলে Search Console বন্ধ হয়ে যায়।
