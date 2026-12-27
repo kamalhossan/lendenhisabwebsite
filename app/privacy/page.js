@@ -11,7 +11,7 @@ export default function Page() {
 <div className="wrap doc">
       
       <h1>গোপনীয়তা নীতি</h1>
-      <div className="muted">সর্বশেষ হালনাগাদ: ২৩ ডিসেম্বর ২০২৬ · <a href="#english">English below</a></div>
+      <div className="muted">সর্বশেষ হালনাগাদ: ২৭ ডিসেম্বর ২০২৬ · <a href="#english">English below</a></div>
 
       <div className="card" style={{ marginTop: '16px' }}>
         <p>
@@ -28,6 +28,10 @@ export default function Page() {
           <li>
             <b>অ্যাকাউন্ট (সিংক চালু করলে):</b> ইমেইল ও পাসওয়ার্ড (পাসওয়ার্ড এনক্রিপ্ট করা থাকে, কেউ দেখতে পায়
             না); ইচ্ছা হলে আপনার নাম ও মোবাইল নম্বর ("মালিকের পরিচয়")।
+          </li>
+          <li>
+            <b>লেনদেন পিন:</b> এন্ট্রি সংশোধন বা বাতিল করার জন্য আপনি অ্যাপে ৪ সংখ্যার যে পিন বানান, তার এনক্রিপ্ট করা রূপ
+            আপনার অ্যাকাউন্টের সাথে থাকে, যাতে ফোন বদলালেও একই পিন চলে।
           </li>
           <li>
             <b>ছবি ও ফাইল (আপনি যোগ করলে):</b> ক্রেতার প্রোফাইল ছবি, এন্ট্রির সঙ্গে যোগ করা ছবি এবং (পেইড প্ল্যানে)
@@ -131,7 +135,7 @@ export default function Page() {
 
       <div className="card" style={{ marginTop: '24px' }} id="english" lang="en">
         <h1 style={{ fontFamily: 'system-ui,sans-serif' }}>Privacy Policy</h1>
-        <div className="muted">Last updated: 23 December 2026</div>
+        <div className="muted">Last updated: 27 December 2026</div>
         <p>
           Lenden Hisab is a credit ledger app for shopkeepers. This page explains what the app stores, where, why,
           and how you can delete it.
@@ -145,6 +149,10 @@ export default function Page() {
           <li>
             <b>Account (if you turn on sync):</b> email and password (stored encrypted); optionally your name and
             mobile number ("Owner details").
+          </li>
+          <li>
+            <b>Transaction PIN:</b> a scrambled form of the 4-digit PIN you create in the app to correct or cancel entries
+            is kept with your account, so the same PIN works when you change phones.
           </li>
           <li>
             <b>Photos and files (only what you add):</b> customer profile photos, photos attached to entries and (on the
