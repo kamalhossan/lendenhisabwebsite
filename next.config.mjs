@@ -1,7 +1,7 @@
 /**
  * Next.js কনফিগ — লেনদেন হিসাব ওয়েবসাইট
  * - trailingSlash: পুরোনো ঠিকানা (/privacy/, /plans/) যেমন ছিল তেমনই থাকে, তাই Play Console-এর লিংক ভাঙে না।
- * - headers: আগের vercel.json-এর নিরাপত্তা হেডার আর /assets-এর ৭ দিনের ক্যাশ।
+ * - headers: আগের vercel.json-এর নিরাপত্তা হেডার আর /assets-এর ৭ দিনের, /banners-এর ৩০ দিনের ক্যাশ।
  */
 const nextConfig = {
   trailingSlash: true,
@@ -19,6 +19,11 @@ const nextConfig = {
       {
         source: "/assets/:path*",
         headers: [{ key: "Cache-Control", value: "public, max-age=604800" }],
+      },
+      {
+        // নোটিফিকেশনের ব্যানার: একই নামে ছবি বদলায় না, তাই ৩০ দিন ফোনে জমা থাকে (কম ডেটা)
+        source: "/banners/:path*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000" }],
       },
     ];
   },
