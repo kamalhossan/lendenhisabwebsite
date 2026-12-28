@@ -191,7 +191,7 @@ footer nav a { color: var(--muted); font-weight: 600; }
 .guide ol { list-style: bengali; }
 .guide li { margin: 7px 0; }
 .guide li b { color: var(--text); }
-.guide ul + p, .guide ol + p, .guide p + table, .guide p + .msg { margin-top: 10px; }
+.guide ul + p, .guide ol + p, .guide table + p, .guide p + table, .guide p + .msg { margin-top: 10px; }
 .guide table { width: 100%; border-collapse: collapse; font-size: 15px; }
 .guide th, .guide td { text-align: left; vertical-align: top; padding: 9px 8px 9px 0; border-bottom: 1px solid var(--line); }
 .guide th { color: var(--muted); font-size: 14px; }
@@ -204,6 +204,10 @@ footer nav a { color: var(--muted); font-weight: 600; }
   .guide { display: block; max-width: none; columns: 2; column-gap: 16px; }
   .guide .card { break-inside: avoid; margin-bottom: 16px; padding: 24px 26px; }
 }
+.msg p { white-space: pre-line; } /* অর্ডারের মেসেজে আলাদা লাইন */
+.guide-link { color: var(--text); font-weight: 400; }
+.guide-link:hover { text-decoration: none; border-color: var(--green); }
+.guide-link h2 { margin: 0 0 6px; font-size: 19px; color: var(--green); }
 .guide-more { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 24px; }
 
 /* "দোকান চালানোর আরও টুল": বড় পর্দায় ৪ কলাম (৮টা কার্ড = ২ সারি); ছোট পর্দায় .grid-এর নিয়ম */

@@ -9,11 +9,11 @@ import { SITE_URL } from './seo';
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: 'লেনদেন হিসাব (Lenden Hisab) — দোকানের বাকির খাতা অ্যাপ',
+    default: 'লেনদেন হিসাব অ্যাপ (Lenden Hisab) — দোকানের বাকির খাতা',
     template: '%s — লেনদেন হিসাব',
   },
   description:
-    'লেনদেন হিসাব (Lenden Hisab): বাংলাদেশের দোকানদারদের জন্য সহজ বাকির খাতা অ্যাপ। ক্রেতার পাওনা, সরবরাহকারীর দেনা, WhatsApp-এ হিসাব পাঠানো, রিমাইন্ডার, কর্মচারী — ইন্টারনেট ছাড়াই চলে।',
+    'লেনদেন হিসাব অ্যাপ: বাংলাদেশের দোকানদারদের জন্য সহজ বাকির খাতা। ক্রেতার পাওনা, সরবরাহকারীর দেনা, WhatsApp-এ হিসাব পাঠানো, রিমাইন্ডার, কর্মচারী — ইন্টারনেট ছাড়াই চলে।',
   icons: {
     icon: [{ url: '/favicon.ico', sizes: 'any' }, { url: '/favicon.png', type: 'image/png' }],
     apple: '/apple-touch-icon.png',

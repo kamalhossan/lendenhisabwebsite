@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { GUIDES, guidePath } from '@/app/guides-data';
+import { MAIN_GUIDES, guidePath } from '@/app/guides-data';
 
 /** সব পাতার নিচের অংশ। */
 export default function Footer() {
@@ -14,7 +14,8 @@ export default function Footer() {
           </span>
         </div>
         <nav aria-label="ফুটার">
-          {GUIDES.map((g) => <Link key={g.slug} href={guidePath(g)}>{g.nav}</Link>)}
+          {MAIN_GUIDES.map((g) => <Link key={g.slug} href={guidePath(g)}>{g.nav}</Link>)}
+          <Link href="/lekha/">সব লেখা</Link>
           <Link href="/plans/">প্ল্যান</Link>
           <Link href="/privacy/">গোপনীয়তা নীতি</Link>
           <Link href="/delete-account/">অ্যাকাউন্ট মোছা</Link>

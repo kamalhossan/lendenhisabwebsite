@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { GUIDES, guidePath } from '../../guides-data';
+import { GUIDES, guideBySlug, guidePath } from '../../guides-data';
 import { loadSiteInfo } from '../../siteInfo';
 import CopyMessage from './CopyMessage';
 
@@ -8,10 +8,8 @@ export const revalidate = 3600;
 export const dynamicParams = false;
 export const generateStaticParams = () => GUIDES.map(({ slug }) => ({ slug }));
 
-const find = (slug) => GUIDES.find((g) => g.slug === slug);
-
 export async function generateMetadata({ params }) {
-  const g = find((await params).slug);
+  const g = guideBySlug((await params).slug);
   if (!g) return {};
   return {
     title: g.title,
@@ -29,7 +27,7 @@ const playUrl = (slug) =>
   `https://play.google.com/store/apps/details?id=com.kamalhossan.lendenhisab&referrer=${encodeURIComponent(`utm_source=website&utm_medium=${slug}`)}`;
 
 export default async function GuidePage({ params }) {
-  const g = find((await params).slug);
+  const g = guideBySlug((await params).slug);
   const site = await loadSiteInfo();
   const url = playUrl(g.slug);
   return (
@@ -88,7 +86,8 @@ export default async function GuidePage({ params }) {
           </div>
           <nav className="guide-more" aria-label="আরও পড়ুন">
             <b>আরও পড়ুন</b>
-            {GUIDES.filter((x) => x !== g).map((x) => <Link key={x.slug} href={guidePath(x)}>{x.nav}</Link>)}
+            {g.related.map(guideBySlug).map((x) => <Link key={x.slug} href={guidePath(x)}>{x.nav}</Link>)}
+            <Link href="/lekha/">সব লেখা</Link>
             <Link href="/plans/">প্ল্যান ও দাম</Link>
           </nav>
         </div>
