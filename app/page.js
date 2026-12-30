@@ -58,7 +58,7 @@ export default async function Page() {
     <div className="wrap">
       <div className="sec-head">
         <h2>দোকানের হিসাবের যা যা লাগে</h2>
-        <p>লেনদেনে শুধু টাকার অঙ্ক — পণ্যের ঝামেলা নেই। চাইলে স্টক আর দিনের হিসাবও রাখুন। সহজ, দ্রুত, বাংলায়।</p>
+        <p>লেনদেনে শুধু টাকার অঙ্ক — পণ্যের ঝামেলা নেই। চাইলে স্টক আর দৈনিক হিসাবও রাখুন। সহজ, দ্রুত, বাংলায়।</p>
       </div>
       <div className="grid">
         <div className="card">
@@ -105,8 +105,8 @@ export default async function Page() {
       <div className="grid four">
         <div className="card">
           <div className="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2" /><circle cx="12" cy="12" r="2.6" /><path d="M6 9.5v.01M18 14.5v.01" /></svg></div>
-          <h3>দিনের হিসাব</h3>
-          <p>রাতে বাক্সের টাকা গুনে লিখুন — আজ কত বিক্রি হলো অ্যাপ নিজে বের করে। সারাদিনের খরচ লিখে রাখুন, মাস শেষে মোট বিক্রি ও খরচ এক পাতায়।</p>
+          <h3>দৈনিক হিসাব</h3>
+          <p>রাতে ক্যাশ বাক্সের টাকা গুনে লিখুন — আজ কত বিক্রি হলো অ্যাপ নিজে বের করে। সারাদিনের খরচ লিখে রাখুন, মাস শেষে মোট বিক্রি ও খরচ এক পাতায়।</p>
         </div>
         <div className="card">
           <div className="ic"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="9" cy="20" r="1.4" /><circle cx="18" cy="20" r="1.4" /><path d="M2 3h3l2.6 12.4a1.5 1.5 0 001.5 1.1h8.8a1.5 1.5 0 001.5-1.1L21 8H6" /></svg></div>
@@ -184,7 +184,7 @@ export default async function Page() {
             <li>{free.customers === null ? 'যত খুশি' : `${bn(free.customers)} জন পর্যন্ত`} ক্রেতা ও সরবরাহকারী</li>
             <li>{bn(free.shops ?? 1)}টি দোকান</li>
             <li>বাকি, জমা, আদায় বার্তা, রিমাইন্ডার</li>
-            <li>দিনের হিসাব, মাল কেনা, স্টক, কাজের খাতা</li>
+            <li>দৈনিক হিসাব, মাল কেনা, স্টক, কাজের খাতা</li>
             <li>প্রতিবেদন ও মাসের হিসাব</li>
             {switchLines(site.features.free).map((x) => <li key={x}>{x}</li>)}
             <li>ইন্টারনেট ছাড়া চলে, নেট এলে সিংক</li>
