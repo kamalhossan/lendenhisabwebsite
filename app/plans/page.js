@@ -29,7 +29,7 @@ export async function generateMetadata() {
 
 export default async function PlansPage() {
   const site = await loadSiteInfo();
-  const durations = buildDurations(site.prices);
+  const durations = buildDurations(site.prices, site.smsGift);
   return (
     <>
       {/* Google-এ এক চাপে লগইন (লগইন না থাকলে কোণে ছোট পপআপ) — লগইন হলে /account */}

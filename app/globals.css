@@ -117,9 +117,12 @@ section.tight { padding-top: 24px; }
 .big-price { font-size: 34px; font-weight: 700; line-height: 1.2; margin: 6px 0 2px; }
 .big-price small { font-size: 15px; color: var(--muted); font-weight: 600; }
 .plan .per { font-size: 14px; color: var(--muted); margin-bottom: 12px; }
+/* প্ল্যানের সাথে ফ্রি SMS */
+.sms-gift { color: var(--green); font-weight: 700; font-size: 15px; margin-top: 2px; }
 .save { display: inline-block; background: var(--tint); color: var(--green); font-weight: 700; font-size: 12px; border-radius: 8px; padding: 1px 8px; margin-left: 6px; }
 /* ফ্রি কার্ডে (যার নিচে "মাসে …" লাইন নেই) ফাঁক রেখে তালিকা সমান রাখা */
 .plan:not(:has(.per)) .big-price { margin-bottom: 30px; }
+@media (min-width: 861px) { .plans:has(.sms-gift) .plan:not(:has(.per)) .big-price { margin-bottom: 56px; } }
 .note { text-align: center; color: var(--muted); font-size: 15px; margin: 18px 0 0; }
 .compare { max-width: 760px; margin: 0 auto; padding: 6px 18px; }
 .plans.three { grid-template-columns: repeat(3, 1fr); max-width: 1080px; }

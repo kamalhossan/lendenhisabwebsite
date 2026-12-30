@@ -40,7 +40,7 @@ export default async function PayPage({ params }) {
   const shops = info.shops ?? [];
   // দাম ও ছাড় ডেটাবেস থেকে, সবসময় সর্বশেষ (জমার সময় actions.js-ও একই দাম নেয়)
   const site = await loadSiteInfoFresh();
-  const durations = buildDurations(site.prices);
+  const durations = buildDurations(site.prices, site.smsGift);
   return (
     <div className="pay">
       <div className="lg-card pay-who">

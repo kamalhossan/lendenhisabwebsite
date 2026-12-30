@@ -17,5 +17,5 @@ export const metadata = {
 
 export default async function AccountPage() {
   const site = await loadSiteInfo();
-  return <AccountClient durations={buildDurations(site.prices)} limits={site.limits} />;
+  return <AccountClient durations={buildDurations(site.prices, site.smsGift)} limits={site.limits} />;
 }

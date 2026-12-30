@@ -284,6 +284,7 @@ function BuyPlan({ token, durations, limits, current, onDone }) {
       </div>
       <div className="pay-total">
         মোট <b>৳{price}</b> <span className="muted">· {PLAN_NAME[plan]}, {dur.label}</span>
+        {(plan === 'plus' ? dur.plus.sms : dur.sms) && <div className="sms-gift">{plan === 'plus' ? dur.plus.sms : dur.sms}</div>}
       </div>
       <p className="muted small" style={{ margin: '6px 0 0' }}>
         এখনকার মেয়াদ চললে নতুন মেয়াদ তার পর থেকে যোগ হবে।

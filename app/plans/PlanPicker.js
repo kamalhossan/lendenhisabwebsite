@@ -75,6 +75,7 @@ export default function PlanPicker({ children, durations, features, custom, tria
               <div className="big-price">৳{dur.price} <small>{dur.label}</small></div>
               <div className="per">
                 মাসে ৳{dur.perMonth} {dur.save && <span className="save">{dur.save}</span>}
+                {dur.sms && <div className="sms-gift">{dur.sms}</div>}
               </div>
               <ul>{features.paid.map((f) => <li key={f}>{f}</li>)}</ul>
               <a className="btn" href="#pay" onClick={() => setTier('pro')}>এই প্ল্যান নিন</a>
@@ -85,6 +86,7 @@ export default function PlanPicker({ children, durations, features, custom, tria
               <div className="big-price">৳{dur.plus.price} <small>{dur.label}</small></div>
               <div className="per">
                 মাসে ৳{dur.plus.perMonth} {dur.plus.save && <span className="save">{dur.plus.save}</span>}
+                {dur.plus.sms && <div className="sms-gift">{dur.plus.sms}</div>}
               </div>
               <ul>{features.plus.map((f) => <li key={f}>{f}</li>)}</ul>
               <a className="btn" href="#pay" onClick={() => setTier('plus')}>এই প্ল্যান নিন</a>

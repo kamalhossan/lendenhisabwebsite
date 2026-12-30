@@ -27,6 +27,9 @@ export const DEFAULT_SITE = {
     pro: { customers: null, shops: 1, staff: 1, products: null, photoEntries: null },
     plus: { customers: null, shops: 2, staff: 2, products: null, photoEntries: null },
   },
+  // প্ল্যান কিনলে প্রতি মাসের জন্য কয়টা ফ্রি SMS (৩০ ডিসেম্বর ২০২৬): শুধু ডেটাবেস থেকে। ফেরত-সংখ্যা ইচ্ছা করে ০,
+  // সার্ভার না পেলে ভুল সংখ্যার কথা দেওয়ার চেয়ে না দেখানো ভালো
+  smsGift: { pro: 0, plus: 0 },
   // কোন সুবিধা কোন প্ল্যানে খোলা (২১ ডিসেম্বর ২০২৬) — অ্যাপের src/plan/features.ts-এর ডিফল্টের সাথে একই
   features: {
     free: { profit: true, statementPdf: false, backupPdf: false, autoBackup: false },
@@ -54,9 +57,18 @@ function priceView(pricing, months) {
   };
 }
 
-/** মেয়াদের তালিকা (প্ল্যান পাতা, পেমেন্ট পাতা): { months, label, price, perMonth, save, off, plus: {...} } */
-export function buildDurations(prices = DEFAULT_SITE.prices) {
-  return MONTHS.map((m) => ({ months: m, label: `${bn(m)} মাস`, ...priceView(prices.pro, m), plus: priceView(prices.plus, m) }));
+/** "+ ৩০টা ফ্রি SMS" (প্রতি মাসের সংখ্যা × মাস); ০ হলে ফাঁকা, তখন কোথাও দেখায় না */
+const smsText = (perMonth, months) => (perMonth > 0 ? `+ ${bn(perMonth * months)}টা ফ্রি SMS` : '');
+
+/** মেয়াদের তালিকা (প্ল্যান পাতা, পেমেন্ট পাতা): { months, label, price, perMonth, save, off, sms, plus: {...} } */
+export function buildDurations(prices = DEFAULT_SITE.prices, smsGift = DEFAULT_SITE.smsGift) {
+  return MONTHS.map((m) => ({
+    months: m,
+    label: `${bn(m)} মাস`,
+    ...priceView(prices.pro, m),
+    sms: smsText(smsGift.pro, m),
+    plus: { ...priceView(prices.plus, m), sms: smsText(smsGift.plus, m) },
+  }));
 }
 
 export const DEFAULT_MONTHS = 6; // পাতা খুললে আগে থেকে বাছাই করা মেয়াদ
@@ -152,6 +164,10 @@ export function compareRows(site = DEFAULT_SITE) {
     row('ক্রেতা ও সরবরাহকারী', 'customers', ' জন'),
     row('দোকান', 'shops', 'টি'),
     row('কর্মচারী অ্যাকাউন্ট', 'staff', ' জন'),
+    // ফ্রি SMS বন্ধ (০) থাকলে সারিটাই নেই
+    ...(site.smsGift.pro || site.smsGift.plus
+      ? [['প্রতি মাসে ফ্রি SMS', '—', cap(site.smsGift.pro, 'টা'), cap(site.smsGift.plus, 'টা')]]
+      : []),
     row('স্টকের পণ্য', 'products', 'টি'),
     ['এন্ট্রিতে ছবি', free.photoEntries === null ? 'যত খুশি' : `মাসে ${bn(free.photoEntries)}টি এন্ট্রিতে`, 'একাধিক', 'একাধিক'],
     ['এন্ট্রিতে ফাইল (PDF)', '—', '✓', '✓'],

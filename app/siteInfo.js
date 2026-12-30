@@ -25,6 +25,8 @@ export function normalizeSite(raw) {
   if (!raw || typeof raw !== 'object') return out;
   out.trialDays = posInt(raw.trial_days) ?? out.trialDays;
   for (const plan of ['pro', 'plus']) {
+    const sms = posInt(raw.sms_gift?.[plan]);
+    if (sms && sms <= 1000) out.smsGift[plan] = sms;
     const src = raw.plan_prices?.[plan];
     if (!src) continue;
     const monthly = posInt(src.monthly);

@@ -77,6 +77,7 @@ export default function PayForm({ token, durations, limits = DEFAULT_SITE.limits
         </div>
         <div className="pay-total">
           মোট <b>৳{price}</b> <span className="muted">· {planName}, {dur.label}</span>
+          {(plan === 'plus' ? dur.plus.sms : dur.sms) && <div className="sms-gift">{plan === 'plus' ? dur.plus.sms : dur.sms}</div>}
         </div>
       </div>
 
