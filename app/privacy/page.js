@@ -11,7 +11,7 @@ export default function Page() {
 <div className="wrap doc">
       
       <h1>গোপনীয়তা নীতি</h1>
-      <div className="muted">সর্বশেষ হালনাগাদ: ২৭ ডিসেম্বর ২০২৬ · <a href="#english">English below</a></div>
+      <div className="muted">সর্বশেষ হালনাগাদ: ৩০ ডিসেম্বর ২০২৬ · <a href="#english">English below</a></div>
 
       <div className="card" style={{ marginTop: '16px' }}>
         <p>
@@ -90,6 +90,11 @@ export default function Page() {
           <li>শুধু অ্যাপের কাজের জন্য: হিসাব দেখানো, সিংক, রিমাইন্ডার, কর্মচারী ব্যবস্থা ও সহায়তা।</li>
           <li>আপনার দোকানের হিসাব দেখেন শুধু আপনি ও আপনার যোগ করা কর্মচারীরা।</li>
           <li>
+            কেনার তালিকা থেকে আপনি অর্ডার পাঠালে (অ্যাপে পাঠানোর ঘরে টিক থাকলে) সেই সাপ্লায়ার আপনার দোকানের নাম, মোবাইল নম্বর,
+            জিনিসের নাম ও পরিমাণ দেখেন, আর আপনি জানতে পারেন তিনি অর্ডার দেখেছেন বা গ্রহণ করেছেন কিনা। সাপ্লায়ার চাইলে অর্ডার
+            নেওয়া বন্ধ রাখতে পারেন।
+          </li>
+          <li>
             অ্যাপ নির্মাতা সহায়তার জন্য শুধু অ্যাকাউন্টের তথ্য (ইমেইল, নাম, মোবাইল, আর দিলে দোকানের ধরন ও ঠিকানা) ও শেষ সিংকের সময় দেখেন; ক্রেতার নাম বা
             টাকার অঙ্ক দেখার ব্যবস্থা রাখা হয়নি।
           </li>
@@ -135,7 +140,7 @@ export default function Page() {
 
       <div className="card" style={{ marginTop: '24px' }} id="english" lang="en">
         <h1 style={{ fontFamily: 'system-ui,sans-serif' }}>Privacy Policy</h1>
-        <div className="muted">Last updated: 27 December 2026</div>
+        <div className="muted">Last updated: 30 December 2026</div>
         <p>
           Lenden Hisab is a credit ledger app for shopkeepers. This page explains what the app stores, where, why,
           and how you can delete it.
@@ -194,7 +199,9 @@ export default function Page() {
         <h2>How it is used and who can see it</h2>
         <p>
           Only to run the app: showing records, sync, reminders, staff features and support. Your shop's records are
-          visible only to you and the staff you add. The developer sees only account details (email, name, mobile and, if given, shop type and address)
+          visible only to you and the staff you add. When you send an order from the purchase list with the in-app option
+          ticked, that supplier sees your shop name, mobile number, item names and quantities, and you see whether they have seen or
+          accepted it; suppliers can turn orders off. The developer sees only account details (email, name, mobile and, if given, shop type and address)
           and the last sync time for support, not customer names or amounts. We never sell data, and your records, customer names,
           numbers or amounts are never shared with advertisers. To measure our ads, the app includes the Meta (Facebook) SDK, which sends
           app install and open events, which step you reached in the app (sign-up, first customer, 5 customers, 50 entries, viewing the plan
